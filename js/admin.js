@@ -4,6 +4,12 @@
     if (window.adminInitialized) return;
     window.adminInitialized = true;
 
+    function escHtml(str) {
+        const d = document.createElement('div');
+        d.textContent = String(str == null ? '' : str);
+        return d.innerHTML;
+    }
+
     // ── Auth: httpOnly cookie istifadə edir, localStorage token yoxdur ───────
     // Bütün fetch çağırışları avtomatik credentials: 'include' gönderir
     let _currentUser = null;
@@ -706,33 +712,33 @@
                 
                 if (canChangePassword) {
                     actionButtons += `
-                        <button class="btn btn-sm btn-primary me-1 mb-1 edit-user" 
-                                data-username="${user.username}" 
+                        <button class="btn btn-sm btn-primary me-1 mb-1 edit-user"
+                                data-username="${escHtml(user.username)}"
                                 title="Şifrəni dəyiş">
                             <i class="fas fa-key"></i>
                         </button>`;
                 }
-                
+
                 // Block/Unblock button (not for superadmins). Allow for admin and superadmin.
                 if (!isSuper && canDo('users','block', { username: user.username })) {
                     const blockBtnClass = user.blocked ? 'btn-success' : 'btn-warning';
                     const blockBtnIcon = user.blocked ? 'unlock' : 'lock';
                     const blockBtnTitle = user.blocked ? 'Blokdan çıxar' : 'Blokla';
-                    
+
                     actionButtons += `
-                        <button class="btn btn-sm ${blockBtnClass} me-1 mb-1 toggle-block" 
-                                data-username="${user.username}" 
+                        <button class="btn btn-sm ${blockBtnClass} me-1 mb-1 toggle-block"
+                                data-username="${escHtml(user.username)}"
                                 data-blocked="${!!user.blocked}"
-                                title="${blockBtnTitle}">
+                                title="${escHtml(blockBtnTitle)}">
                             <i class="fas fa-${blockBtnIcon}"></i>
                         </button>`;
                 }
-                
+
                 // Delete button (yalnız superadmin), not for superadmins and not for current user
                 if (!isSuper && canDo('users','delete', { username: user.username }) && currentUser.username !== user.username) {
                     actionButtons += `
-                        <button class="btn btn-sm btn-danger delete-user me-1 mb-1" 
-                                data-username="${user.username}"
+                        <button class="btn btn-sm btn-danger delete-user me-1 mb-1"
+                                data-username="${escHtml(user.username)}"
                                 title="Sil">
                             <i class="fas fa-trash"></i>
                         </button>`;
@@ -740,16 +746,16 @@
             }
             
             tr.innerHTML = `
-                <td>${user.id || '—'}</td>
+                <td>${escHtml(user.id || '—')}</td>
                 <td>
-                    <div class="fw-bold">${user.username || '—'}</div>
-                    <small class="text-muted">${user.email || ''}</small>
+                    <div class="fw-bold">${escHtml(user.username || '—')}</div>
+                    <small class="text-muted">${escHtml(user.email || '')}</small>
                 </td>
-                <td>${fullName}</td>
-                <td>${phone}</td>
+                <td>${escHtml(fullName)}</td>
+                <td>${escHtml(phone)}</td>
                 <td>${roleBadge}</td>
                 <td>${status}</td>
-                <td>${createdAt}</td>
+                <td>${escHtml(createdAt)}</td>
                 <td>
                     <div class="d-flex flex-wrap">
                         ${actionButtons || '<span class="text-muted">—</span>'}
@@ -1271,12 +1277,12 @@
             }
 
             // Update UI with user data
-            if (fullNameEl) fullNameEl.innerHTML = `<span>${userData.fullName}</span>`;
-            if (phoneEl) phoneEl.innerHTML = `<span>${userData.phone}</span>`;
+            if (fullNameEl) fullNameEl.innerHTML = `<span>${escHtml(userData.fullName)}</span>`;
+            if (phoneEl) phoneEl.innerHTML = `<span>${escHtml(userData.phone)}</span>`;
             if (lastLoginEl) {
                 lastLoginEl.innerHTML = `
                     <i class="fas fa-check-circle me-1" style="color: #28a745;"></i>
-                    <span>${userData.lastLogin}</span>
+                    <span>${escHtml(userData.lastLogin)}</span>
                 `;
             }
             

@@ -1,6 +1,12 @@
 // Profile management functionality for admin panel
 import ApiClient from './apiClient.js';
 
+function escHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = String(str == null ? '' : str);
+  return d.innerHTML;
+}
+
 // Make sure we don't initialize twice
 if (window.profileInitialized) {
   console.warn('profile.js already initialized');
@@ -150,8 +156,8 @@ if (window.profileInitialized) {
     const phoneTab = document.getElementById('profile-phone-tab');
     const lastLoginTab = document.getElementById('last-login-tab');
     
-    if (fullnameTab) fullnameTab.innerHTML = userData.name ? `<span>${userData.name}</span>` : '<span class="text-muted">Təyin edilməyib</span>';
-    if (phoneTab) phoneTab.innerHTML = userData.phone ? `<a href="tel:${userData.phone}">${userData.phone}</a>` : '<span class="text-muted">Təyin edilməyib</span>';
+    if (fullnameTab) fullnameTab.innerHTML = userData.name ? `<span>${escHtml(userData.name)}</span>` : '<span class="text-muted">Təyin edilməyib</span>';
+    if (phoneTab) phoneTab.innerHTML = userData.phone ? `<a href="tel:${escHtml(userData.phone)}">${escHtml(userData.phone)}</a>` : '<span class="text-muted">Təyin edilməyib</span>';
     
     if (lastLoginTab) {
       if (userData.last_login) {

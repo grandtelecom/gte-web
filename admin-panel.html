@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="az" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -1195,131 +1195,38 @@
     </div>
 
     <script>
-        // Superadmin məlumatlarını yükləyən funksiya
+        // Profil UI-nı API məlumatı ilə yenilə (localStorage istifadə edilmir)
         async function loadSuperAdminProfile() {
             try {
-                // Əgər localStorage-da məlumat varsa, onu göstər
-                const storedUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
-                
-                // Avatar hissəsini yenilə
-                const avatarElement = document.getElementById('user-avatar');
-                const fullnameElement = document.getElementById('user-fullname');
-                const roleElement = document.getElementById('user-role');
-                const phoneElement = document.getElementById('user-phone-text');
-                
-                // Əgər localStorage-da məlumat varsa, onu göstər
-                if (storedUser && storedUser.username) {
-                    if (avatarElement) {
-                        const username = storedUser.username || 'A';
-                        avatarElement.textContent = username.charAt(0).toUpperCase();
-                        // Avatar düyməsini də yenilə
-                        const avatarBtn = document.querySelector('#avatar-btn span');
-                        if (avatarBtn) avatarBtn.textContent = username.charAt(0).toUpperCase();
-                    }
-                    
-                    if (fullnameElement) {
-                        fullnameElement.textContent = 'Timur Eminli';
-                    }
-                    
-                    if (roleElement) {
-                        const roleText = storedUser.role === 'superadmin' ? 'Super Admin' : 
-                                       storedUser.role === 'admin' ? 'Admin' :
-                                       storedUser.role === 'moderator' ? 'Moderator' : 'İstifadəçi';
-                        roleElement.innerHTML = `<i class="fas fa-shield-alt" style="margin-right: 6px; font-size: 12px;"></i>
-                                              <span>${roleText}</span>`;
-                    }
-                    
-                    if (phoneElement) {
-                        // Həmişə "+994 50 452 00 55" nömrəsini göstər
-                        phoneElement.textContent = '+994 50 452 00 55';
-                    }
-                    
-                    // Əgər məlumat varsa, API-ya sorğu göndərməyə ehtiyac yoxdur
-                    return;
-                }
-                
-                // Əgər localStorage-da məlumat yoxdursa, API-ya sorğu göndər
-                const response = await fetch('/api/users/me', {
-                    headers: {
-                        'Authorization': `Bearer ${localStorage.getItem('auth_token')}`,
-                        'Content-Type': 'application/json'
-                    }
-                });
-                
-                if (!response.ok) {
-                    throw new Error('Serverdən məlumat alınarkən xəta baş verdi');
-                }
-                
-                const userData = await response.json();
-                
-                // Məlumatları localStorage-da saxla
-                localStorage.setItem('currentUser', JSON.stringify(userData));
-                
-                // UI-ı yenilə
-                if (avatarElement) {
-                    const username = userData.username || 'A';
-                    avatarElement.textContent = username.charAt(0).toUpperCase();
-                    // Avatar düyməsini də yenilə
-                    const avatarBtn = document.querySelector('#avatar-btn span');
-                    if (avatarBtn) avatarBtn.textContent = username.charAt(0).toUpperCase();
-                }
-                
-                if (fullnameElement) {
-                    fullnameElement.textContent = 'Timur Eminli';
-                }
-                
-                if (roleElement) {
-                    const roleText = userData.role === 'superadmin' ? 'Super Admin' : 
-                                   userData.role === 'admin' ? 'Admin' :
-                                   userData.role === 'moderator' ? 'Moderator' : 'İstifadəçi';
-                    roleElement.innerHTML = `<i class="fas fa-shield-alt" style="margin-right: 6px; font-size: 12px;"></i>
-                                          <span>${roleText}</span>`;
-                }
-                
-                if (phoneElement) {
-                    // Həmişə "+994 50 452 00 55" nömrəsini göstər
-                    phoneElement.textContent = '+994 50 452 00 55';
-                }
-                
-                if (phoneElement) {
-                    const phone = userData.phone || '050 000 00 00';
-                    const formattedPhone = phone.replace(/(\d{3})(\d{2})(\d{2})(\d{2})(\d{2})/, '+$1 ($2) $3-$4-$5');
-                    phoneElement.textContent = formattedPhone;
-                }
-                
-            } catch (error) {
-                console.error('Profil məlumatları yüklənərkən xəta:', error);
-                // Əgər xəta baş verərsə, default dəyərlər təyin et
-                const fullnameElement = document.getElementById('user-fullname');
-                const roleElement = document.getElementById('user-role');
-                
-                if (fullnameElement) fullnameElement.textContent = 'Timur Eminli';
-                if (roleElement) {
-                    roleElement.innerHTML = '<i class="fas fa-shield-alt" style="margin-right: 6px; font-size: 12px;"></i>Super Admin';
-                }
-                
-                // Avatar düyməsini də yenilə
-                const avatarBtn = document.querySelector('#avatar-btn span');
-                if (avatarBtn) avatarBtn.textContent = 'A';
-            }
+                const userData = await fetch('/api/auth/me', { credentials: 'include' })
+                    .then(r => r.ok ? r.json() : null);
+                if (!userData) return;
+
+                const fullName = [userData.firstName, userData.lastName].filter(Boolean).join(' ') || userData.username || '';
+                const initials = (fullName || userData.username || 'GT').trim().split(/\s+/).map(s => s[0]).join('').slice(0, 2).toUpperCase();
+                const roleMap   = { superadmin: 'Super Admin', admin: 'Admin', moderator: 'Moderator' };
+                const roleText  = roleMap[userData.role] || 'İstifadəçi';
+
+                const avatarEl   = document.getElementById('user-avatar');
+                const fullnameEl = document.getElementById('user-fullname');
+                const roleEl     = document.getElementById('user-role');
+
+                if (avatarEl) avatarEl.textContent = initials;
+                const avatarBtnSpan = document.querySelector('#avatar-btn span');
+                if (avatarBtnSpan) avatarBtnSpan.textContent = initials;
+                if (fullnameEl) fullnameEl.textContent = fullName || userData.username || 'İstifadəçi';
+                if (roleEl) roleEl.innerHTML = `<i class="fas fa-shield-alt" style="margin-right:6px;font-size:12px;"></i><span>${roleText}</span>`;
+            } catch (_) {}
         }
 
-        // Avatar düyməsinə klikləndikdə işləyəcək funksiya
-        function setupAvatarDropdown() { /* avatar disabled */ }
-
-        // Səhifə yükləndikdə işə düşəcək əsas funksiya
+        // Yalnız Users tab aktivdirsə istifadəçiləri yüklə
         function initPage() {
-            // Avatar dropdown disabled
-            // setupAvatarDropdown();
-            
-            // Yalnız Users tab aktivdirsə istifadəçiləri yüklə
             const usersTab = document.getElementById('users');
             if (usersTab && usersTab.classList.contains('active')) {
                 if (typeof loadUsers === 'function') loadUsers();
             }
         }
-        
-        // Sənəd yükləndikdə və ya artıq yüklənibsə işə düş
+
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', initPage);
         } else {
@@ -1351,163 +1258,37 @@
         })();
     </script>
 
-    <!-- Centralized Auth and Session Manager -->
+    <!-- Session Manager: httpOnly cookie əsasında — localStorage token yoxdur -->
     <script>
-        // Centralized auth utilities and session manager
-        (function(){
-            try {
-                // Avoid redefining
-                if (!window.auth) {
-                    const KEYS = ['authToken','auth_token','token'];
-                    const auth = {
-                        getToken: function(){
-                            try {
-                                for (var i=0;i<KEYS.length;i++){
-                                    var v = localStorage.getItem(KEYS[i]);
-                                    if (v) return v;
-                                }
-                                return '';
-                            } catch(_) { return ''; }
-                        },
-                        setToken: function(token){
-                            try {
-                                if (!token) return;
-                                localStorage.setItem('authToken', token);
-                                // Keep alias for compatibility/debugging
-                                localStorage.setItem('token', token);
-                            } catch(_){ }
-                        },
-                        removeToken: function(){
-                            try {
-                                localStorage.removeItem('authToken');
-                                localStorage.removeItem('auth_token');
-                                localStorage.removeItem('token');
-                            } catch(_){}
-                        },
-                        isValid: function(){
-                            var token = this.getToken();
-                            if (!token) {
-                                // httpOnly cookie auth — localStorage token yoxdur, amma session cookie mövcuddur
-                                // Server auth-u enforce edir; burada premature logout etməyək
-                                return document.cookie.indexOf('csrf_token=') !== -1;
-                            }
-                            // If JWT, check exp; if parse fails, gracefully fall back
-                            if (token.split('.').length === 3) {
-                                try {
-                                    var mid = token.split('.')[1];
-                                    var json = atob(mid);
-                                    var payload = JSON.parse(json);
-                                    if (payload && payload.exp) {
-                                        return (payload.exp * 1000) > Date.now();
-                                    }
-                                } catch (_) {
-                                    // Not a real JWT (e.g., custom token format). Fall through to fallback check.
-                                }
-                            }
-                            // Fallback: tokenExpiresAt (set by login remember or backend expiresIn)
-                            try {
-                                var expiresAt = localStorage.getItem('tokenExpiresAt');
-                                if (expiresAt) return new Date(expiresAt).getTime() > Date.now();
-                            } catch(_){ }
-                            // If no expiry info, assume valid to avoid premature logout; server will enforce auth on requests
-                            return true;
-                        }
-                    };
-                    window.auth = auth;
-                }
+        (function () {
+            if (window.__SESSION_STARTED__) return;
+            window.__SESSION_STARTED__ = true;
+            window.__USE_CENTRAL_SESSION__ = true;
 
-                // Session manager
-                if (!window.SessionManager) {
-                    window.SessionManager = function(){
-                        this.checkInterval = 60 * 1000; // 1 dəqiqə
-                        this.warningTime = 5 * 60 * 1000; // 5 dəqiqə
-                        this.intervalId = null;
-                    };
-                    window.SessionManager.prototype.start = function(){
-                        var self = this;
-                        if (self.intervalId) return;
-                        self.intervalId = setInterval(async function(){
-                            try {
-                                if (!window.auth || !window.auth.isValid()) {
-                                    self.logout();
-                                } else {
-                                    self.checkSessionTimeout();
-                                }
-                            } catch (e) {
-                                console.error('Session check error:', e);
-                            }
-                        }, self.checkInterval);
-                    };
-                    window.SessionManager.prototype.checkSessionTimeout = function(){
-                        try {
-                            var expiresAt = localStorage.getItem('tokenExpiresAt');
-                            if (!expiresAt) return;
-                            var timeLeft = new Date(expiresAt).getTime() - Date.now();
-                            if (timeLeft < this.warningTime && timeLeft > 0) {
-                                this.showSessionWarning(timeLeft);
-                            }
-                        } catch(e) { console.warn('checkSessionTimeout error:', e); }
-                    };
-                    window.SessionManager.prototype.showSessionWarning = function(timeLeft){
-                        var mins = Math.ceil(timeLeft / 60000);
-                        if (confirm('Oturumunuz ' + mins + ' dəqiqə sonra bağlanacaq. Davam etmək istəyirsiniz?')) {
-                            this.refreshToken();
-                        } else {
-                            this.logout();
-                        }
-                    };
-                    window.SessionManager.prototype.refreshToken = async function(){
-                        try {
-                            var token = window.auth ? window.auth.getToken() : '';
-                            if (!token) return false;
-                            var base = (window.CONFIG && window.CONFIG.API_BASE_URL) ? window.CONFIG.API_BASE_URL : 'http://localhost:3001';
-                            var resp = await fetch(base.replace(/\/$/, '') + '/api/auth/refresh', {
-                                method: 'POST',
-                                headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' }
-                            });
-                            if (resp.ok) {
-                                var data = await resp.json();
-                                if (data && data.token) {
-                                    window.auth.setToken(data.token);
-                                    if (data.expiresIn) {
-                                        var exp = new Date(Date.now() + (Number(data.expiresIn) || 0));
-                                        localStorage.setItem('tokenExpiresAt', exp.toISOString());
-                                    }
-                                    if (data.user) {
-                                        try { localStorage.setItem('user', JSON.stringify(data.user)); localStorage.setItem('auth_user', JSON.stringify(data.user)); } catch(_){ }
-                                    }
-                                    return true;
-                                }
-                            }
-                            return false;
-                        } catch (error) {
-                            console.error('Token yenilənərkən xəta:', error);
-                            return false;
-                        }
-                    };
-                    window.SessionManager.prototype.logout = function(){
-                        try { if (this.intervalId) clearInterval(this.intervalId); } catch(_){ }
-                        try {
-                            if (window.auth) window.auth.removeToken();
-                            localStorage.removeItem('tokenExpiresAt');
-                        } catch(_){ }
-                        window.location.href = 'login.html';
-                    };
-                }
-
-                // Start centralized session and announce to legacy code
-                if (!window.sessionManager) {
-                    window.sessionManager = new window.SessionManager();
-                }
-                window.__USE_CENTRAL_SESSION__ = true;
-                if (!window.__SESSION_STARTED__) {
-                    window.__SESSION_STARTED__ = true;
-                    window.sessionManager.start();
-                    console.log('[Session] Centralized session manager started');
-                }
-            } catch (e) {
-                console.error('Central auth/session init failed:', e);
+            // csrf_token cookie mövcuddursa session aktivdir
+            function hasCookieSession() {
+                return document.cookie.indexOf('csrf_token=') !== -1;
             }
+
+            // Hər 5 dəqiqədə bir /api/auth/me yoxla; uğursuz olarsa login-ə yönləndir
+            async function checkSession() {
+                try {
+                    const res = await fetch('/api/auth/me', { credentials: 'include' });
+                    if (!res.ok) throw new Error('session_invalid');
+                } catch (_) {
+                    console.warn('[Session] Session check failed, redirecting to login');
+                    window.location.href = 'login.html';
+                }
+            }
+
+            setInterval(checkSession, 5 * 60 * 1000);
+
+            // İlk yükləmədə csrf_token yoxdursa dərhal yoxla
+            if (!hasCookieSession()) {
+                checkSession();
+            }
+
+            console.log('[Session] Cookie-based session manager started');
         })();
     </script>
 
@@ -1517,472 +1298,40 @@
     <!-- Users management functionality -->
     <script type="module" src="js/admin-users.js"></script>
     <script>
-        // Minimal helpers to ensure tabs and forms work even if other scripts fail
         function activateTab(tabId) {
             try {
                 document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
                 var el = document.getElementById(tabId);
                 if (el) el.classList.add('active');
-            } catch (error) {
-                console.error('activateTab error:', error);
-                if (window.toast?.error) toast.error('Xəta baş verdi: ' + (error.message||'Tab dəyişdirilə bilmədi'));
+            } catch (e) {
+                console.error('activateTab error:', e);
             }
         }
         function validateForm(form) {
             var isValid = true;
             try {
-                form.querySelectorAll('[required]').forEach(function(input){
-                    if (!String(input.value||'').trim()) {
+                form.querySelectorAll('[required]').forEach(function (input) {
+                    if (!String(input.value || '').trim()) {
                         isValid = false;
                         input.classList.add('is-invalid');
                     } else {
                         input.classList.remove('is-invalid');
                     }
                 });
-            } catch (error) {
-                console.error('Form validation error:', error);
-            }
+            } catch (e) { console.error('Form validation error:', e); }
             return isValid;
         }
-        (function(){
-            try {
-                var API = (window.CONFIG && window.CONFIG.API_BASE_URL) ? window.CONFIG.API_BASE_URL.replace(/\/api$/, '') + '/api' : 'http://localhost:3001/api';
-                function getToken() {
-                    try { return localStorage.getItem('auth_token') || localStorage.getItem('authToken') || localStorage.getItem('token') || ''; } catch(_) { return ''; }
-                }
-                var token = getToken();
-                console.log('[Auth] Initial token present:', !!token);
-                try { console.log('[Auth] localStorage.authToken:', localStorage.getItem('authToken')); } catch(_) {}
-                try { console.log('[Auth] Cookies:', document.cookie || '(empty)'); } catch(_) {}
-                console.log('[API] Base:', API);
-                if (!token) {
-                    // httpOnly cookie auth: csrf_token cookie mövcuddursa, session aktivdir — redirect etmə
-                    var hasCookieAuth = document.cookie.indexOf('csrf_token=') !== -1;
-                    if (!hasCookieAuth && location.pathname.endsWith('admin-panel.html')) {
-                        var attempts = 0;
-                        var maxAttempts = 5; // ~750ms total
-                        var interval = setInterval(function(){
-                            attempts++;
-                            token = getToken();
-                            var cookieNow = document.cookie.indexOf('csrf_token=') !== -1;
-                            if (token || cookieNow || attempts >= maxAttempts) {
-                                clearInterval(interval);
-                                if (!token && !cookieNow) {
-                                    location.href = 'login.html';
-                                }
-                            }
-                        }, 150);
-                    }
-                }
-                // Health check (non-blocking)
-                fetch(API + '/health', { method: 'GET' }).then(function(res){
-                    if (!res.ok) throw new Error('API cavab vermir');
-                    return res.json();
-                }).catch(function(err){
-                    console.error('API əlaqə xətası:', err);
-                    if (window.toast?.warn) toast.warn('API əlaqəsi yoxdur. Offline rejim.');
+
+        // Health check (non-blocking)
+        (function () {
+            var API = (window.CONFIG && window.CONFIG.API_BASE_URL) || '/api';
+            fetch(API + '/health', { credentials: 'include' })
+                .then(function (r) { if (!r.ok) throw new Error('API cavab vermir'); })
+                .catch(function (e) {
+                    console.error('API əlaqə xətası:', e);
+                    if (window.toast && window.toast.warn) window.toast.warn('API əlaqəsi yoxdur.');
                 });
-            } catch (e) {
-                console.error('Init helpers failed:', e);
-            }
         })();
     </script>
 </body>
 </html>
-
-<!-- Duplicate legacy script disabled to prevent conflicts -->
-<script type="application/disabled">
-// Səhifə yüklənəndə işə düşəcək funksiya
-function loadUserProfile() {
-    try {
-        // LocalStorage-dan istifadəçi məlumatlarını al (fərqli açarlara uyğunluqla)
-        let userData;
-        try {
-            const rawAuthUser = localStorage.getItem('auth_user') || localStorage.getItem('user');
-            if (rawAuthUser) {
-                const parsed = JSON.parse(rawAuthUser);
-                const fullname = [parsed.firstName, parsed.lastName].filter(Boolean).join(' ').trim() || parsed.username || 'İstifadəçi';
-                userData = {
-                    fullname,
-                    role: parsed.role || 'İstifadəçi',
-                    phone: parsed.phoneNumber || '+994 XX XXX XX XX',
-                    email: parsed.email || 'admin@example.com'
-                };
-            }
-        } catch(_) {}
-        if (!userData) {
-            userData = {
-                fullname: 'Admin İstifadəçi',
-                role: 'Admin',
-                phone: '+994 XX XXX XX XX',
-                email: 'admin@example.com'
-            };
-        }
-        
-        console.log('Yüklənən istifadəçi məlumatları:', userData);
-        
-        // Avatar hissəsini güncəllə (dropdown içindəki böyük avatar)
-        let avatarInitial = 'A';
-        if (userData.fullname) {
-            const names = String(userData.fullname).trim().split(/\s+/);
-            if (names.length >= 2) {
-                avatarInitial = (names[0][0] + names[1][0]).toUpperCase();
-            } else {
-                avatarInitial = names[0].substring(0, 2).toUpperCase();
-            }
-        }
-        const avatarEl = document.getElementById('user-avatar');
-        if (avatarEl) {
-            avatarEl.textContent = avatarInitial;
-        }
-        
-        // Avatar düyməsini tap və içindəki span-ı yenilə/yarat
-        const avatarBtn = document.getElementById('avatar-btn');
-        if (avatarBtn) {
-            const avatarBtnSpan = avatarBtn.querySelector('span');
-            if (avatarBtnSpan) {
-                avatarBtnSpan.textContent = avatarInitial;
-            } else {
-                const newSpan = document.createElement('span');
-                newSpan.id = 'user-avatar';
-                newSpan.textContent = avatarInitial;
-                avatarBtn.innerHTML = '';
-                avatarBtn.appendChild(newSpan);
-            }
-        }
-        
-        // Tam adı güncəllə
-        const fullnameEl = document.getElementById('user-fullname');
-        if (fullnameEl) fullnameEl.textContent = userData.fullname || 'İstifadəçi';
-        
-        // Vəzifəni güncəllə
-        const roleEl = document.querySelector('#user-role span');
-        if (roleEl) roleEl.textContent = userData.role || 'İstifadəçi';
-        
-        // Əlaqə nömrəsini güncəllə
-        const phoneEl = document.getElementById('user-phone-text');
-        if (phoneEl) phoneEl.textContent = userData.phone || '+994 XX XXX XX XX';
-        
-        return true;
-    } catch (error) {
-        console.error('İstifadəçi məlumatları yüklənərkən xəta baş verdi:', error);
-        return false;
-    }
-}
-
-// İstifadəçi məlumatlarını yenilə
-function updateUserUI(userData) {
-    if (!userData) return;
-    
-    // Avatar baş hərfi
-    const avatarEl = document.getElementById('user-avatar');
-    if (avatarEl) {
-        const name = userData.fullName || userData.username || 'A';
-        avatarEl.textContent = name.charAt(0).toUpperCase();
-    }
-    
-    // İstifadəçi adı
-    const usernameEl = document.getElementById('user-username');
-    if (usernameEl) {
-        usernameEl.textContent = userData.username || 'İstifadəçi';
-    }
-    
-    // Tam ad
-    const fullnameEl = document.getElementById('user-fullname');
-    if (fullnameEl) {
-        fullnameEl.textContent = userData.fullName || userData.username || 'İstifadəçi';
-    }
-    
-    // Vəzifə
-    const roleEl = document.querySelector('#user-role span');
-    if (roleEl) {
-        roleEl.textContent = userData.role || 'İstifadəçi';
-    }
-    
-    // Əlaqə nömrəsi
-    const phoneEl = document.getElementById('user-phone-text');
-    if (phoneEl) {
-        phoneEl.textContent = userData.phoneNumber || userData.phone || '+994 XX XXX XX XX';
-    }
-}
-
-// Səhifə yüklənəndə işə düş
-document.addEventListener('DOMContentLoaded', async function() {
-    console.log('Admin panel yüklənir...');
-    
-    // Əsas token yoxlaması
-    const checkAuth = () => {
-        // Əvvəlcə bütün mümkün token yerlərini yoxla
-        const token = localStorage.getItem('authToken') ||
-                     localStorage.getItem('auth_token') ||
-                     localStorage.getItem('token') ||
-                     (localStorage.getItem('user') && JSON.parse(localStorage.getItem('user')).token);
-        // httpOnly cookie auth: csrf_token cookie mövcuddursa, session aktivdir
-        const hasCookieAuth = document.cookie.indexOf('csrf_token=') !== -1;
-        console.log('Auth token yoxlanılır...');
-        return !!token || hasCookieAuth;
-    };
-
-    // İlk yoxlama
-    if (!checkAuth()) {
-        console.warn('Auth token tapılmadı! Login səhifəsinə yönləndirilir...');
-        window.location.href = 'login.html';
-        return;
-    }
-
-    // İstifadəçi məlumatlarını yüklə
-    try {
-        console.log('İstifadəçi məlumatları yüklənir...');
-        
-        // İstifadəçi məlumatlarını yüklə
-        let userData = null;
-        const userDataStr = localStorage.getItem('user') || localStorage.getItem('auth_user');
-        
-        if (userDataStr) {
-            try {
-                userData = JSON.parse(userDataStr);
-                console.log('İstifadəçi məlumatları yükləndi:', userData.username);
-            } catch (e) {
-                console.error('İstifadəçi məlumatları oxunarkən xəta:', e);
-            }
-        }
-        
-        // Əgər userData yoxdursa, default dəyərlər təyin et
-        if (!userData) {
-            console.warn('İstifadəçi məlumatları tapılmadı, default dəyərlər tətbiq olunur...');
-            userData = {
-                username: 'admin',
-                fullName: 'Admin',
-                role: 'Administrator'
-            };
-        }
-        
-        // İstifadəçi məlumatlarını güncəllə
-        updateUserUI(userData);
-    } catch (error) {
-        console.error('Xəta baş verdi:', error);
-        // Redirect etmə, sadəcə xəbərdar et və admin.js-in auth yoxlamasına icazə ver
-        if (window.toast && window.toast.warn) {
-            window.toast.warn('Məlumat yüklənərkən xəta. Sessiya yoxlaması aparılır...');
-        }
-    }
-});
-
-// İstifadəçi məlumatlarını yenilə
-function updateUserUI(userData) {
-    if (!userData) return;
-    
-    // Avatar baş hərfi
-    const avatarEl = document.getElementById('user-avatar');
-    if (avatarEl) {
-        const name = userData.fullName || userData.username || 'A';
-        avatarEl.textContent = name.charAt(0).toUpperCase();
-    }
-    
-    // İstifadəçi adı
-    const usernameEl = document.getElementById('user-username');
-    if (usernameEl) {
-        usernameEl.textContent = userData.username || 'İstifadəçi';
-    }
-    
-    // Tam ad
-    const fullnameEl = document.getElementById('user-fullname');
-    if (fullnameEl) {
-        fullnameEl.textContent = userData.fullName || userData.username || 'İstifadəçi';
-    }
-    
-    // Vəzifə
-    const roleEl = document.querySelector('#user-role span');
-    if (roleEl) {
-        roleEl.textContent = userData.role || 'İstifadəçi';
-    }
-    
-    // Əlaqə nömrəsi
-    const phoneEl = document.getElementById('user-phone-text');
-    if (phoneEl) {
-        phoneEl.textContent = userData.phoneNumber || userData.phone || '+994 XX XXX XX XX';
-    }
-}
-
-// Token yoxlama və sessiya idarəetmə parametrləri
-const TOKEN_CHECK_INTERVAL = 15 * 60 * 1000; // 15 dəqiqə
-const SESSION_WARNING_OFFSET = 5 * 60 * 1000; // 5 dəqiqə qalmış xəbərdar et
-
-// Tokenin etibarlılığını yoxlama funksiyası
-function checkAuth() {
-    const token = localStorage.getItem('authToken') || localStorage.getItem('auth_token') || localStorage.getItem('token');
-    if (!token) return false;
-
-    // 1) JWT-disə exp-i yoxla
-    if (token.includes('.')) {
-        try {
-            const payloadStr = atob(token.split('.')[1]);
-            const payload = JSON.parse(payloadStr);
-            if (payload && payload.exp) {
-                return payload.exp * 1000 > Date.now();
-            }
-        } catch (_) {
-            // ignore and fall back
-        }
-    }
-
-    // 2) login.html tərəfindən yazılan tokenExpiresAt dəyərinə görə yoxla
-    try {
-        const expIso = localStorage.getItem('tokenExpiresAt');
-        if (expIso) {
-            const expMs = new Date(expIso).getTime();
-            return expMs > Date.now();
-        }
-    } catch (_) {}
-
-    // Son çarə: token varsa true
-    return true;
-}
-
-// Sessiya bitmə xəbərdarlığı
-let sessionWarningShown = false;
-async function showSessionTimeoutWarning() {
-    try {
-        const wantsContinue = confirm('Sessiyanızın vaxtı bitmək üzrədir. Davam etmək istəyirsiniz?');
-        if (wantsContinue) {
-            await refreshToken();
-        } else {
-            // Yaddaşdan auth məlumatlarını sil və çıxış et
-            try {
-                localStorage.removeItem('authToken');
-                localStorage.removeItem('auth_token');
-                localStorage.removeItem('tokenExpiresAt');
-            } catch (_){}
-            window.location.href = 'login.html';
-        }
-    } catch (e) {
-        console.error('Sessiya xəbərdarlığı zamanı xəta:', e);
-    }
-}
-
-// Tokeni yeniləmək üçün köməkçi
-async function refreshToken() {
-    const token = localStorage.getItem('authToken') || localStorage.getItem('auth_token');
-    if (!token) return false;
-    const base = (window.CONFIG && window.CONFIG.API_BASE_URL) ? window.CONFIG.API_BASE_URL : 'http://localhost:3001';
-    try {
-        const resp = await fetch(base + '/api/auth/refresh', {
-            method: 'POST',
-            headers: {
-                'Authorization': 'Bearer ' + token,
-                'Content-Type': 'application/json'
-            }
-        });
-        if (!resp.ok) {
-            console.warn('Token yenilənmədi:', resp.status);
-            return false;
-        }
-        const data = await resp.json();
-        if (data && data.token) {
-            localStorage.setItem('authToken', data.token);
-            if (data.expiresIn && Number.isFinite(data.expiresIn)) {
-                const expiresAt = new Date(Date.now() + Number(data.expiresIn));
-                localStorage.setItem('tokenExpiresAt', expiresAt.toISOString());
-            }
-            if (data.user) {
-                localStorage.setItem('user', JSON.stringify(data.user));
-                localStorage.setItem('auth_user', JSON.stringify(data.user));
-            }
-            sessionWarningShown = false; // reset
-            return true;
-        }
-        return false;
-    } catch (err) {
-        console.error('Token yenilənərkən xəta:', err);
-        return false;
-    }
-}
-
-// Səhifə yüklənəndə işə düş
-function initializePage() {
-    // Avatar düyməsinə klikdə məlumatları yenilə
-    const avatarBtn = document.getElementById('avatar-btn');
-    if (avatarBtn) {
-        avatarBtn.addEventListener('click', function() {
-            console.log('Avatar düyməsinə klik edildi, məlumatlar yenilənir...');
-            window.location.reload();
-        });
-    }
-    
-    // Müntəzəm aralıqlarla tokenin etibarlılığını yoxla (15 dəqiqədən bir)
-    if (!window.__USE_CENTRAL_SESSION__) setInterval(async () => {
-        try {
-            if (!checkAuth()) {
-                console.warn('Token etibarsızdır və ya vaxtı bitib, çıxış edilir...');
-                window.location.href = 'login.html';
-                return;
-            }
-
-            // Sessiya bitmə xəbərdarlığı
-            try {
-                const expIso = localStorage.getItem('tokenExpiresAt');
-                if (expIso) {
-                    const expMs = new Date(expIso).getTime();
-                    const timeLeft = expMs - Date.now();
-                    if (timeLeft > 0 && timeLeft <= SESSION_WARNING_OFFSET && !sessionWarningShown) {
-                        sessionWarningShown = true;
-                        showSessionTimeoutWarning();
-                    }
-                }
-            } catch (_) {}
-
-            // Serverə yalnız arada bir ping at: mövcud /auth/me endpoint-i ilə
-            const token = localStorage.getItem('authToken') || localStorage.getItem('auth_token');
-            if (token) {
-                const response = await fetch(`${window.CONFIG?.API_BASE_URL || 'http://localhost:3001'}/api/auth/me`, {
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-                if (!response.ok) {
-                    throw new Error('Token yoxlanışı uğursuz oldu');
-                }
-            }
-        } catch (error) {
-            console.error('Token yoxlanışı xətası:', error);
-            try {
-                localStorage.removeItem('authToken');
-                localStorage.removeItem('auth_token');
-            } catch(_) {}
-            window.location.href = 'login.html';
-        }
-    }, TOKEN_CHECK_INTERVAL); // 15 dəqiqədən bir yoxla
-}
-
-// Səhifə yüklənəndə işə düşəcək funksiya
-function initializeAuth() {
-    // Əsas token yoxlaması
-    const checkAuth = () => {
-        const token = localStorage.getItem('authToken') ||
-                     localStorage.getItem('auth_token') ||
-                     (localStorage.getItem('user') && JSON.parse(localStorage.getItem('user')).token);
-        // httpOnly cookie auth: csrf_token cookie mövcuddursa, session aktivdir
-        const hasCookieAuth = document.cookie.indexOf('csrf_token=') !== -1;
-        return !!token || hasCookieAuth;
-    };
-
-    // İlk yoxlama
-    if (!checkAuth()) {
-        console.warn('Auth token tapılmadı! Login səhifəsinə yönləndirilir...');
-        window.location.href = 'login.html';
-        return;
-    }
-
-    // Səhifəni işə sal
-    initializePage();
-}
-
-// Sənəd yükləndikdə işə düş
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializeAuth);
-} else {
-    initializeAuth();
-}
-
-// Qlobalda əlçatan et
-window.loadUserProfile = loadUserProfile;
-window.updateUserUI = updateUserUI;
-</script>

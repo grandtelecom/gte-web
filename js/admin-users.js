@@ -1,6 +1,12 @@
 // Admin users management functionality
 import ApiClient from './apiClient.js';
 
+function escHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = String(str == null ? '' : str);
+  return d.innerHTML;
+}
+
 // Make sure we don't initialize twice
 if (window.adminUsersInitialized) {
   console.warn('admin-users.js already initialized');
@@ -178,34 +184,34 @@ if (window.adminUsersInitialized) {
       }
 
       return `
-        <tr data-username="${user.username}" ${isCurrentUser ? 'class="table-active"' : ''}>
-          <td>${user.id || '-'}</td>
-          <td>${user.username}</td>
-          <td>${user.firstName || ''} ${user.lastName || ''}</td>
-          <td>${phoneNumber}</td>
+        <tr data-username="${escHtml(user.username)}" ${isCurrentUser ? 'class="table-active"' : ''}>
+          <td>${escHtml(user.id || '-')}</td>
+          <td>${escHtml(user.username)}</td>
+          <td>${escHtml((user.firstName || '') + ' ' + (user.lastName || ''))}</td>
+          <td>${escHtml(phoneNumber)}</td>
           <td>${isSuperAdmin ? 'Super Admin' : 'Admin'}</td>
           <td>
             <span class="badge ${user.isActive ? 'bg-success' : 'bg-danger'}">
               ${user.isActive ? 'Aktiv' : 'Deaktiv'}
             </span>
           </td>
-          <td>${createdAt}</td>
+          <td>${escHtml(createdAt)}</td>
           <td class="text-nowrap">
             <div class="d-flex gap-1">
               <!-- Şifrə dəyişmə düyməsi -->
-              <button class="btn btn-sm btn-outline-primary change-password-btn" 
-                      data-username="${user.username}" 
-                      data-bs-toggle="modal" 
+              <button class="btn btn-sm btn-outline-primary change-password-btn"
+                      data-username="${escHtml(user.username)}"
+                      data-bs-toggle="modal"
                       data-bs-target="#changePasswordModal"
                       title="Şifrəni dəyiş"
                       ${isSuperAdmin && !isCurrentUser ? 'disabled' : ''}
                       style="min-width: 80px;">
                 <i class="fas fa-key me-1"></i> Dəyiş
               </button>
-              
+
               <!-- Silmə düyməsi -->
-              <button class="btn btn-sm btn-outline-danger delete-user-btn" 
-                      data-username="${user.username}"
+              <button class="btn btn-sm btn-outline-danger delete-user-btn"
+                      data-username="${escHtml(user.username)}"
                       title="İstifadəçini sil"
                       ${isSuperAdmin || isCurrentUser ? 'disabled' : ''}
                       style="min-width: 80px;">

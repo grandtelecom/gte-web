@@ -5,9 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grand Telecom - Sürətli İnternet Həlləri</title>
     <!-- CONFIG qlobal obyektini yalnız js/config.js təmin edəcək; burada heç nə elan etmirik ki, təkrar const xətası olmasın. -->
-    <link rel="stylesheet" href="styles.css?v=4.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="styles.css?v=5.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
-    <!-- External font CDNs removed to avoid CORS during local dev (JetBrains x-ijt header). Use system fonts or self-host in production. -->
 </head>
 <body>
 
@@ -81,10 +83,25 @@
             <div class="hero-overlay"></div>
             <div class="hero-content">
                 <div class="hero-text">
+                    <span class="hero-badge"><i class="fas fa-wifi"></i> Azərbaycanda Güvənilir İnternet</span>
                     <h1 id="hero-title">Yüklənir...</h1>
                     <p id="hero-subtitle">Yüklənir...</p>
                     <p id="hero-description">Yüklənir...</p>
                     <div class="hero-buttons" id="hero-buttons"></div>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">10 000+</div>
+                            <div class="hero-stat-label">Aktiv abunəçi</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">99.9%</div>
+                            <div class="hero-stat-label">Uptime zəmanəti</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">24/7</div>
+                            <div class="hero-stat-label">Texniki dəstək</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -308,19 +325,52 @@
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <h3>Grand Telecom</h3>
-                <p>Azərbaycanda ən sürətli və etibarlı internet xidməti.</p>
+                <img src="Best2.svg" alt="Grand Telecom" class="footer-logo">
+                <p>Azərbaycanda ən sürətli və etibarlı internet xidməti. 2015-ci ildən müştərilərimizə keyfiyyətli rabitə həlləri təqdim edirik.</p>
                 <div class="social-links">
-                    <a href="#" class="social-icon">fb</a>
-                    <a href="#" class="social-icon">tw</a>
-                    <a href="#" class="social-icon">ig</a>
+                    <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                 </div>
+            </div>
+            <div class="footer-section">
+                <h4>Naviqasiya</h4>
+                <ul>
+                    <li><a href="#home">Ana Səhifə</a></li>
+                    <li><a href="#campaigns">Kampaniyalar</a></li>
+                    <li><a href="#tariffs">Tariflər</a></li>
+                    <li><a href="#about">Haqqımızda</a></li>
+                    <li><a href="#contact">Əlaqə</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Xidmətlər</h4>
+                <ul>
+                    <li><a href="#tariffs">İnternet xidməti</a></li>
+                    <li><a href="#tariffs">IPTV</a></li>
+                    <li><a href="#tariffs">VoIP telefon</a></li>
+                    <li><a href="#contact">Texniki dəstək</a></li>
+                    <li><a href="#contact">Korporativ həllər</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Əlaqə</h4>
+                <ul>
+                    <li><a href="tel:+994125550000"><i class="fas fa-phone me-1"></i> +994 12 555 00 00</a></li>
+                    <li><a href="mailto:info@grandtelecom.az"><i class="fas fa-envelope me-1"></i> info@grandtelecom.az</a></li>
+                    <li><a href="#contact"><i class="fas fa-map-marker-alt me-1"></i> Bakı şəhəri</a></li>
+                    <li><a href="#contact"><i class="fas fa-clock me-1"></i> Hər gün 09:00–18:00</a></li>
+                </ul>
             </div>
         </div>
         <div class="footer-bottom">
             <p>&copy; 2025 Grand Telecom. Bütün hüquqlar qorunur.</p>
         </div>
     </footer>
+
+    <button class="back-to-top" id="back-to-top" aria-label="Yuxarıya qayıt">
+        <i class="fas fa-chevron-up"></i>
+    </button>
 
     <script>
         // Complete Chrome extension error elimination
@@ -574,9 +624,8 @@
                         
                         if (heroButtonsCont) {
                             heroButtonsCont.innerHTML = `
-                                <a href="#tariffs" class="cta-button primary">Tariflər</a>
-                                <a href="#about" class="cta-button secondary">Ətraflı məlumat</a>
-                                <a href="#posts" class="cta-button secondary">Xəbərlər</a>
+                                <a href="#tariffs" class="cta-button primary"><i class="fas fa-bolt"></i> Tariflər</a>
+                                <a href="#about" class="cta-button secondary">Haqqımızda</a>
                             `;
                         }
                         
@@ -749,9 +798,8 @@
                 if (heroSubtitle) heroSubtitle.textContent = 'Yüksək keyfiyyətli internet və rabitə xidmətləri';
                 if (heroDescription) heroDescription.textContent = 'Azərbaycanda ən sürətli və etibarlı internet xidməti təqdim edirik.';
                 if (heroButtonsCont) heroButtonsCont.innerHTML = `
-                    <a href="#tariffs" class="cta-button primary">Tariflər</a>
-                    <a href="#about" class="cta-button secondary">Ətraflı məlumat</a>
-                    <a href="#posts" class="cta-button secondary">Xəbərlər</a>
+                    <a href="#tariffs" class="cta-button primary"><i class="fas fa-bolt"></i> Tariflər</a>
+                    <a href="#about" class="cta-button secondary">Haqqımızda</a>
                 `;
                 
                 
@@ -915,12 +963,54 @@
             }
         }
 
+        // Hamburger menu toggle
+        function initHamburger() {
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu   = document.querySelector('.nav-menu');
+            if (!hamburger || !navMenu) return;
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+            // Close on nav link click
+            navMenu.querySelectorAll('.nav-link').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+        }
+
+        // Back-to-top button
+        function initBackToTop() {
+            const btn = document.getElementById('back-to-top');
+            if (!btn) return;
+            window.addEventListener('scroll', function() {
+                btn.classList.toggle('show', window.scrollY > 400);
+            }, { passive: true });
+            btn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // Header shadow on scroll
+        function initHeaderScroll() {
+            const header = document.querySelector('header');
+            if (!header) return;
+            window.addEventListener('scroll', function() {
+                header.classList.toggle('scrolled', window.scrollY > 10);
+            }, { passive: true });
+        }
+
         // Load content when the page loads
         document.addEventListener('DOMContentLoaded', function() {
             loadContent();
             initContactForm();
             initLanguageSelector();
             initSectionNav();
+            initHamburger();
+            initBackToTop();
+            initHeaderScroll();
         });
     </script>
     
