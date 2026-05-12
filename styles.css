@@ -1,53 +1,77 @@
 /* =============================================================================
-   GRAND TELECOM — Main Stylesheet v4.0 (Modern Redesign)
+   GRAND TELECOM — Main Stylesheet v5.0 (GTE Billing Design System)
    ============================================================================= */
 
 /* ─── 1. DESIGN TOKENS ────────────────────────────────────────────────────── */
 :root {
-    /* Brand Palette */
-    --primary-color: #1a237e;
-    --primary-light: #3949ab;
-    --secondary-color: #0d1754;
-    --accent-color: #283593;
-    --accent-cyan: #00B4D8;
-    --accent-cyan-dark: #0077B6;
+    /* Primary — Tailwind blue-500/600 (billing accent) */
+    --primary-color:  rgb(37, 99, 235);   /* blue-600 */
+    --primary-light:  rgb(59, 130, 246);  /* blue-500 */
+    --primary-dark:   rgb(29, 78, 216);   /* blue-700 */
+    --secondary-color: rgb(2, 6, 23);     /* billing dark bg */
+    --accent-color:   rgb(99, 102, 241);  /* indigo-500 */
+    --accent-cyan:    rgb(59, 130, 246);  /* blue-500 */
+    --accent-cyan-dark: rgb(37, 99, 235); /* blue-600 */
     --gold: #FFB800;
 
-    /* Neutrals */
-    --white: #ffffff;
-    --off-white: #F4F7FF;
-    --light-gray: #eef2f9;
-    --mid-gray: #d0d7e8;
-    --gray: #6b7a99;
-    --dark-gray: #3a4565;
-    --dark-color: #111827;
+    /* App Surfaces — billing warm palette */
+    --app-bg:       #f2f1ee;
+    --app-surface:  #fbfaf7;
+    --app-surface-2:#f4f2ee;
+    --app-border:   rgb(216 211 204);
+
+    /* Legacy aliases */
+    --white:      #ffffff;
+    --off-white:  #fbfaf7;
+    --light-gray: #f4f2ee;
+    --mid-gray:   rgb(216 211 204);
+    --gray:       rgb(75 85 99);
+    --dark-gray:  rgb(55 65 81);
+    --dark-color: rgb(17 24 39);
 
     /* Status */
     --success: #22C55E;
     --warning: #F59E0B;
-    --danger: #EF4444;
-    --info: #3B82F6;
+    --danger:  #EF4444;
+    --info:    #3B82F6;
 
-    /* Shadows */
-    --shadow-sm:  0 2px 8px  rgba(26,35,126,.08);
-    --shadow-md:  0 6px 24px rgba(26,35,126,.12);
-    --shadow-lg:  0 16px 48px rgba(26,35,126,.18);
-    --shadow-cyan: 0 8px 32px rgba(0,180,216,.30);
+    /* Shadows — subtle warm */
+    --shadow-sm:  0 1px 3px  rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+    --shadow-md:  0 4px 16px rgba(0,0,0,.08), 0 1px 4px rgba(0,0,0,.04);
+    --shadow-lg:  0 8px 32px rgba(0,0,0,.10), 0 2px 8px rgba(0,0,0,.06);
+    --shadow-blue: 0 6px 24px rgba(37,99,235,.25);
     --box-shadow: var(--shadow-md);
+
+    /* Glass (billing glass system) */
+    --glass-bg:         rgba(255,255,255,0.65);
+    --glass-bg-hover:   rgba(255,255,255,0.80);
+    --glass-border:     rgba(255,255,255,0.50);
+    --glass-shadow:     rgba(0,0,0,0.06);
+    --glass-shimmer-1:  rgba(120,119,198,0.18);
+    --glass-shimmer-2:  rgba(59,130,246,0.15);
+    --glass-shimmer-3:  rgba(168,85,247,0.12);
+    --glass-shimmer-4:  rgba(236,72,153,0.09);
 
     /* Radii */
     --r-sm: 8px;
-    --r-md: 14px;
-    --r-lg: 22px;
-    --r-xl: 32px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --r-xl: 24px;
 
     /* Layout */
     --max-w: 1280px;
     --nav-h: 64px;
 
     /* Transitions */
-    --transition: all .3s ease;
-    --transition-slow: all .55s ease;
+    --transition: all .25s ease;
+    --transition-slow: all .45s ease;
+}
+
+/* Holographic shimmer animation */
+@keyframes holo-shimmer {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 /* ─── 2. RESET & BASE ─────────────────────────────────────────────────────── */
@@ -63,7 +87,7 @@ body {
     font-size: 16px;
     line-height: 1.6;
     color: var(--dark-color);
-    background: var(--off-white);
+    background: var(--app-bg);
     padding-top: var(--nav-h);
     overflow-x: hidden;
 }
@@ -174,11 +198,57 @@ h1,h2,h3,h4,h5,h6 { line-height: 1.25; font-weight: 700; margin-bottom: .75rem; 
     border-radius: 2px;
 }
 
+/* ─── 3b. GLASS UTILITIES (billing design system) ────────────────────────── */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-xl);
+    box-shadow: 0 4px 24px rgba(0,0,0,.06), 0 1px 4px rgba(0,0,0,.03);
+    transition: background .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+.glass-card:hover {
+    background: var(--glass-bg-hover);
+    box-shadow: 0 8px 32px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.04);
+    transform: translateY(-3px);
+}
+
+.glass-holo {
+    background: linear-gradient(155deg, rgba(2,6,23,.90) 0%, rgba(15,23,42,.85) 100%);
+    backdrop-filter: blur(24px) saturate(1.8);
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
+    border-radius: var(--r-xl);
+    position: relative;
+    overflow: hidden;
+}
+.glass-holo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(
+        135deg,
+        var(--glass-shimmer-1),
+        var(--glass-shimmer-2),
+        var(--glass-shimmer-3),
+        var(--glass-shimmer-4),
+        var(--glass-shimmer-1)
+    );
+    background-size: 300% 300%;
+    animation: holo-shimmer 6s ease infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
 /* ─── 4. LOADING SCREEN ──────────────────────────────────────────────────── */
 .loading-screen {
     position: fixed;
     inset: 0;
-    background: var(--white);
+    background: var(--app-bg);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -191,9 +261,9 @@ h1,h2,h3,h4,h5,h6 { line-height: 1.25; font-weight: 700; margin-bottom: .75rem; 
 .loader {
     width: 52px;
     height: 52px;
-    border: 4px solid var(--light-gray);
+    border: 4px solid var(--app-border);
     border-top-color: var(--primary-color);
-    border-right-color: var(--accent-cyan);
+    border-right-color: var(--accent-color);
     border-radius: 50%;
     animation: spin .9s linear infinite;
 }
@@ -205,17 +275,19 @@ header {
     top: 0;
     width: 100%;
     height: var(--nav-h);
-    background: rgba(255,255,255,.96);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 1px 0 rgba(26,35,126,.08), var(--shadow-sm);
+    background: rgba(251,250,247,.92);
+    backdrop-filter: blur(20px) saturate(1.5);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    box-shadow: 0 1px 0 var(--app-border), var(--shadow-sm);
+    border-bottom: 1px solid rgba(216,211,204,.6);
     z-index: 1000;
     display: flex;
     align-items: center;
     transition: box-shadow .3s;
 }
 header.scrolled {
-    box-shadow: 0 1px 0 rgba(26,35,126,.1), var(--shadow-md);
+    box-shadow: 0 1px 0 var(--app-border), var(--shadow-md);
+    background: rgba(251,250,247,.97);
 }
 
 .navbar {
@@ -296,7 +368,7 @@ header.scrolled {
 .nav-menu li a:hover,
 .nav-menu li a.active {
     color: var(--primary-color);
-    background: rgba(26,35,126,.07);
+    background: rgba(37,99,235,.07);
 }
 .nav-menu li a::after {
     content: '';
@@ -352,8 +424,8 @@ header.scrolled {
     transition: var(--transition);
 }
 .language-btn:hover {
-    background: rgba(0,180,216,.08);
-    border-color: var(--accent-cyan);
+    background: rgba(37,99,235,.07);
+    border-color: var(--primary-light);
     color: var(--primary-color);
 }
 .language-btn i.fa-chevron-down {
@@ -407,21 +479,23 @@ main { margin-top: 0; padding: 0; }
     background: var(--secondary-color);
 }
 
-/* Clean hero gradient — single layer, no animation */
+/* Billing dark navy gradient */
 .hero::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, #0d1754 0%, #1a237e 50%, #0d47a1 100%);
+    background: linear-gradient(135deg, rgb(2,6,23) 0%, rgb(10,15,40) 40%, rgb(15,23,42) 70%, rgb(17,24,58) 100%);
     z-index: 0;
 }
 
-/* Subtle radial accent for depth */
+/* Radial accent — billing blue */
 .hero::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse 70% 60% at 20% 40%, rgba(0,180,216,.20) 0%, transparent 65%);
+    background:
+        radial-gradient(ellipse 70% 60% at 20% 40%, rgba(37,99,235,.22) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 80% 70%, rgba(99,102,241,.15) 0%, transparent 60%);
     z-index: 1;
     pointer-events: none;
 }
@@ -449,9 +523,9 @@ main { margin-top: 0; padding: 0; }
     display: inline-flex;
     align-items: center;
     gap: .5rem;
-    background: rgba(0,180,216,.2);
-    border: 1px solid rgba(0,180,216,.4);
-    color: #7de8f8;
+    background: rgba(37,99,235,.22);
+    border: 1px solid rgba(59,130,246,.40);
+    color: #93c5fd;
     padding: .4rem 1rem;
     border-radius: 50px;
     font-size: .82rem;
@@ -471,7 +545,7 @@ main { margin-top: 0; padding: 0; }
     text-shadow: 0 2px 20px rgba(0,0,0,.25);
 }
 .hero h1 span {
-    background: linear-gradient(90deg, #7de8f8, var(--accent-cyan));
+    background: linear-gradient(90deg, #93c5fd, var(--primary-light));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -507,13 +581,13 @@ main { margin-top: 0; padding: 0; }
     cursor: pointer;
 }
 .cta-button.primary {
-    background: linear-gradient(135deg, var(--accent-cyan) 0%, #0077B6 100%);
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-color) 100%);
     color: var(--white);
-    box-shadow: 0 6px 24px rgba(0,180,216,.40);
+    box-shadow: 0 6px 24px rgba(37,99,235,.45);
 }
 .cta-button.primary:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 36px rgba(0,180,216,.55);
+    box-shadow: 0 10px 36px rgba(37,99,235,.60);
     filter: brightness(1.08);
 }
 .cta-button.secondary {
@@ -556,11 +630,11 @@ main { margin-top: 0; padding: 0; }
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0,180,216,.25);
+    background: rgba(37,99,235,.25);
     border-radius: 50%;
     font-size: 1.15rem;
     flex-shrink: 0;
-    color: #7de8f8;
+    color: #93c5fd;
 }
 .feature-item span {
     color: var(--white);
@@ -621,13 +695,13 @@ main { margin-top: 0; padding: 0; }
     left: 0;
     width: 100%;
     height: 60px;
-    background: var(--off-white);
+    background: var(--app-surface);
     clip-path: ellipse(60% 100% at 50% 100%);
 }
 
 /* ─── 9. CAMPAIGNS SECTION ───────────────────────────────────────────────── */
 .campaigns {
-    background: var(--white);
+    background: var(--app-surface);
     padding: 5rem 0;
     box-sizing: border-box;
 }
@@ -652,8 +726,11 @@ main { margin-top: 0; padding: 0; }
 /* Campaign cards: həmişə açıq fon — featured dark stil ləğv edilir */
 .campaign-card,
 .campaign-card.featured {
-    background: var(--white) !important;
+    background: var(--glass-bg) !important;
     color: var(--dark-color) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border) !important;
 }
 .campaign-card.featured::before {
     background: linear-gradient(90deg, var(--primary-light), var(--accent-cyan)) !important;
@@ -665,8 +742,8 @@ main { margin-top: 0; padding: 0; }
 }
 .campaign-card .tariff-icon,
 .campaign-card.featured .tariff-icon {
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-light)) !important;
-    box-shadow: 0 4px 16px rgba(26,35,126,.25) !important;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color)) !important;
+    box-shadow: 0 4px 16px rgba(37,99,235,.25) !important;
 }
 .campaign-card .tariff-price,
 .campaign-card.featured .tariff-price       { color: var(--primary-color) !important; }
@@ -674,7 +751,7 @@ main { margin-top: 0; padding: 0; }
 .campaign-card.featured .tariff-price span  { color: var(--gray) !important; }
 .campaign-card .speed,
 .campaign-card.featured .speed {
-    background: rgba(0,180,216,.12) !important;
+    background: rgba(37,99,235,.10) !important;
     color: var(--primary-color) !important;
 }
 .campaign-card .tariff-features li,
@@ -683,7 +760,7 @@ main { margin-top: 0; padding: 0; }
     border-bottom-color: var(--light-gray) !important;
 }
 .campaign-card .tariff-features li::before,
-.campaign-card.featured .tariff-features li::before { color: var(--accent-cyan) !important; }
+.campaign-card.featured .tariff-features li::before { color: var(--primary-light) !important; }
 .campaign-card .tariff-button,
 .campaign-card.featured .tariff-button {
     background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%) !important;
@@ -692,7 +769,7 @@ main { margin-top: 0; padding: 0; }
 }
 .campaign-card .tariff-button:hover,
 .campaign-card.featured .tariff-button:hover {
-    box-shadow: 0 6px 20px rgba(26,35,126,.35) !important;
+    box-shadow: 0 6px 20px rgba(37,99,235,.35) !important;
     filter: brightness(1.12);
 }
 .campaign-card.featured:hover {
@@ -708,30 +785,33 @@ main { margin-top: 0; padding: 0; }
     margin-bottom: 0.75rem;
     letter-spacing: 0.01em;
     padding: 0.3rem 0.7rem;
-    background: linear-gradient(135deg, rgba(0,180,216,.12) 0%, rgba(26,35,126,.08) 100%) !important;
-    border-left: 3px solid var(--accent-cyan);
+    background: linear-gradient(135deg, rgba(37,99,235,.10) 0%, rgba(99,102,241,.08) 100%) !important;
+    border-left: 3px solid var(--primary-light);
     border-radius: 0 var(--r-sm) var(--r-sm) 0;
     text-align: left;
 }
 
 /* Service card (dynamic + about-features) */
 .service-card {
-    background: var(--white);
-    border: 1px solid var(--mid-gray);
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
     border-radius: var(--r-lg);
     padding: 2rem 1.75rem;
     position: relative;
     overflow: hidden;
-    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease, background .35s ease;
     display: flex;
     flex-direction: column;
+    box-shadow: var(--shadow-sm);
 }
 .service-card::before {
     content: '';
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--accent-cyan), var(--primary-color));
+    background: linear-gradient(90deg, var(--primary-light), var(--accent-color));
     border-radius: var(--r-lg) var(--r-lg) 0 0;
     transform: scaleX(0);
     transform-origin: left;
@@ -740,12 +820,13 @@ main { margin-top: 0; padding: 0; }
 .service-card:hover {
     transform: translateY(-6px);
     box-shadow: var(--shadow-lg);
-    border-color: rgba(0,180,216,.3);
+    background: var(--glass-bg-hover);
+    border-color: rgba(37,99,235,.30);
 }
 .service-card:hover::before { transform: scaleX(1); }
 
 .service-card.feature {
-    background: var(--white);
+    background: var(--glass-bg);
     border-radius: var(--r-lg);
     padding: 2rem 1.75rem;
 }
@@ -758,7 +839,7 @@ main { margin-top: 0; padding: 0; }
     width: 64px;
     height: 64px;
     border-radius: var(--r-md);
-    background: linear-gradient(135deg, rgba(0,180,216,.12) 0%, rgba(26,35,126,.12) 100%);
+    background: linear-gradient(135deg, rgba(37,99,235,.12) 0%, rgba(99,102,241,.14) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -768,7 +849,7 @@ main { margin-top: 0; padding: 0; }
     color: var(--primary-color);
 }
 .service-card:hover .service-icon {
-    background: linear-gradient(135deg, rgba(0,180,216,.22) 0%, rgba(26,35,126,.18) 100%);
+    background: linear-gradient(135deg, rgba(37,99,235,.22) 0%, rgba(99,102,241,.24) 100%);
     transform: rotate(-4deg) scale(1.08);
 }
 .service-icon img { width: 36px; height: 36px; object-fit: contain; }
@@ -806,7 +887,7 @@ main { margin-top: 0; padding: 0; }
     content: '✓';
     position: absolute;
     left: 0;
-    color: var(--accent-cyan);
+    color: var(--primary-light);
     font-weight: 700;
 }
 .service-features li:hover { color: var(--primary-color); }
@@ -826,32 +907,36 @@ main { margin-top: 0; padding: 0; }
 }
 
 .about-features .feature {
-    background: var(--white);
-    border: 1px solid var(--mid-gray);
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
     border-radius: var(--r-lg);
     padding: 2rem 1.5rem;
     text-align: center;
     transition: var(--transition);
     position: relative;
     overflow: hidden;
+    box-shadow: var(--shadow-sm);
 }
 .about-features .feature::before {
     content: '';
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--primary-color), var(--accent-cyan));
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
 }
 .about-features .feature:hover {
     transform: translateY(-5px);
     box-shadow: var(--shadow-md);
-    border-color: rgba(0,180,216,.3);
+    background: var(--glass-bg-hover);
+    border-color: rgba(37,99,235,.30);
 }
 .about-features .feature-icon {
     width: 68px;
     height: 68px;
     border-radius: 50%;
-    background: linear-gradient(135deg, rgba(26,35,126,.08) 0%, rgba(0,180,216,.12) 100%);
+    background: linear-gradient(135deg, rgba(37,99,235,.10) 0%, rgba(99,102,241,.14) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -861,7 +946,7 @@ main { margin-top: 0; padding: 0; }
 }
 .about-features .feature:hover .feature-icon {
     transform: scale(1.12) rotate(-5deg);
-    background: linear-gradient(135deg, rgba(26,35,126,.15) 0%, rgba(0,180,216,.20) 100%);
+    background: linear-gradient(135deg, rgba(37,99,235,.18) 0%, rgba(99,102,241,.24) 100%);
 }
 .about-features .feature h3 {
     font-size: 1.2rem;
@@ -878,7 +963,7 @@ main { margin-top: 0; padding: 0; }
 
 /* ─── 10. TARIFFS SECTION ────────────────────────────────────────────────── */
 .tariffs {
-    background: linear-gradient(180deg, var(--off-white) 0%, var(--light-gray) 100%);
+    background: linear-gradient(180deg, var(--app-bg) 0%, var(--app-surface-2) 100%);
     padding: 5rem 0;
     box-sizing: border-box;
 }
@@ -904,11 +989,13 @@ main { margin-top: 0; padding: 0; }
 }
 
 .tariff-card {
-    background: var(--white);
-    border-radius: var(--r-lg);
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: var(--r-xl);
     padding: 2rem 1.75rem 1.75rem;
-    box-shadow: var(--shadow-sm);
-    border: 1.5px solid var(--mid-gray);
+    box-shadow: var(--shadow-md);
+    border: 1.5px solid var(--glass-border);
     flex: 1;
     min-width: 270px;
     max-width: 340px;
@@ -916,36 +1003,66 @@ main { margin-top: 0; padding: 0; }
     flex-direction: column;
     position: relative;
     overflow: clip;
-    transition: transform .35s ease, box-shadow .35s ease;
+    transition: transform .35s ease, box-shadow .35s ease, background .35s ease;
 }
 .tariff-card::before {
     content: '';
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--primary-light), var(--accent-cyan));
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
 }
 .tariff-card:hover {
     transform: translateY(-8px);
     box-shadow: var(--shadow-lg);
-    border-color: rgba(0,180,216,.3);
+    background: var(--glass-bg-hover);
+    border-color: rgba(37,99,235,.30);
 }
 
-/* Featured card */
+/* Featured card — holographic glass */
 .tariff-card.featured {
-    background: linear-gradient(155deg, var(--primary-color) 0%, #0d1754 100%);
+    background: linear-gradient(155deg, rgba(2,6,23,.92) 0%, rgba(15,23,42,.88) 100%);
+    backdrop-filter: blur(24px) saturate(1.8);
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
     border-color: transparent;
-    box-shadow: 0 12px 48px rgba(26,35,126,.40);
+    box-shadow: 0 12px 48px rgba(37,99,235,.35), 0 0 0 1.5px rgba(120,119,198,.30);
     transform: scale(1.03);
     z-index: 2;
+    position: relative;
+}
+/* Holographic shimmer border */
+.tariff-card.featured::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r-xl);
+    padding: 1.5px;
+    background: linear-gradient(
+        135deg,
+        var(--glass-shimmer-1),
+        var(--glass-shimmer-2),
+        var(--glass-shimmer-3),
+        var(--glass-shimmer-4),
+        var(--glass-shimmer-1)
+    );
+    background-size: 300% 300%;
+    animation: holo-shimmer 6s ease infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 0;
 }
 .tariff-card.featured::before {
-    background: linear-gradient(90deg, var(--gold), var(--accent-cyan));
+    background: linear-gradient(90deg, var(--gold), var(--primary-light), var(--accent-color));
+    background-size: 200% 100%;
+    animation: holo-shimmer 4s ease infinite;
     height: 4px;
+    z-index: 1;
 }
 .tariff-card.featured:hover {
     transform: scale(1.03) translateY(-8px);
-    box-shadow: 0 20px 60px rgba(26,35,126,.50);
+    box-shadow: 0 20px 60px rgba(37,99,235,.45), 0 0 0 1.5px rgba(120,119,198,.45);
 }
 .tariff-card.featured .tariff-card-inner * { color: var(--white) !important; }
 
@@ -973,7 +1090,7 @@ main { margin-top: 0; padding: 0; }
     align-items: center;
     justify-content: center;
     margin: .5rem auto 1rem;
-    box-shadow: 0 4px 16px rgba(26,35,126,.30);
+    box-shadow: 0 4px 16px rgba(37,99,235,.30);
     transition: var(--transition);
 }
 .tariff-card:hover .tariff-icon { transform: rotate(-8deg) scale(1.12); }
@@ -1014,8 +1131,8 @@ main { margin-top: 0; padding: 0; }
 
 .speed {
     display: inline-block;
-    background: rgba(0,180,216,.12);
-    color: var(--accent-cyan-dark);
+    background: rgba(37,99,235,.10);
+    color: var(--primary-color);
     font-size: .78rem;
     font-weight: 700;
     padding: .25rem .85rem;
@@ -1025,8 +1142,8 @@ main { margin-top: 0; padding: 0; }
     text-align: center;
 }
 .tariff-card.featured .speed {
-    background: rgba(255,255,255,.18);
-    color: #a8efff;
+    background: rgba(255,255,255,.14);
+    color: #93c5fd;
 }
 
 .tariff-features {
@@ -1048,7 +1165,7 @@ main { margin-top: 0; padding: 0; }
     content: '✓';
     position: absolute;
     left: 0;
-    color: var(--accent-cyan);
+    color: var(--primary-light);
     font-weight: 700;
     font-size: .85rem;
 }
@@ -1076,7 +1193,7 @@ main { margin-top: 0; padding: 0; }
 .tariff-button:hover {
     filter: brightness(1.12);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(26,35,126,.35);
+    box-shadow: 0 6px 20px rgba(37,99,235,.40);
 }
 .tariff-card.featured .tariff-button {
     background: linear-gradient(135deg, var(--gold) 0%, #e6a200 100%);
@@ -1097,7 +1214,7 @@ main { margin-top: 0; padding: 0; }
 
 /* ─── 11. ABOUT SECTION ──────────────────────────────────────────────────── */
 .about {
-    background: var(--white);
+    background: var(--app-surface);
     padding: 5rem 0;
     box-sizing: border-box;
 }
@@ -1125,9 +1242,12 @@ main { margin-top: 0; padding: 0; }
     gap: 1.5rem;
     margin: 3rem 0;
     padding: 2.5rem 2rem;
-    background: linear-gradient(135deg, var(--off-white) 0%, var(--light-gray) 100%);
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-radius: var(--r-xl);
-    border: 1px solid var(--mid-gray);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-sm);
 }
 .stat-item { text-align: center; padding: 1rem; }
 .stat-number {
@@ -1170,16 +1290,20 @@ main { margin-top: 0; padding: 0; }
     margin-top: 3rem;
 }
 .mission-card, .vision-card {
-    background: var(--off-white);
-    border: 1px solid var(--mid-gray);
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
     padding: 2.5rem;
-    border-radius: var(--r-lg);
+    border-radius: var(--r-xl);
     text-align: center;
     transition: var(--transition);
+    box-shadow: var(--shadow-sm);
 }
 .mission-card:hover, .vision-card:hover {
     transform: translateY(-5px);
     box-shadow: var(--shadow-md);
+    background: var(--glass-bg-hover);
 }
 .card-icon { font-size: 2.8rem; margin-bottom: 1.25rem; display: block; }
 .mission-card h3, .vision-card h3 {
@@ -1202,18 +1326,18 @@ main { margin-top: 0; padding: 0; }
     font-weight: 700;
     font-size: .95rem;
     transition: var(--transition);
-    box-shadow: 0 4px 16px rgba(26,35,126,.30);
+    box-shadow: 0 4px 16px rgba(37,99,235,.30);
 }
 .read-more-btn:hover {
     filter: brightness(1.1);
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(26,35,126,.40);
+    box-shadow: 0 8px 24px rgba(37,99,235,.40);
     color: var(--white);
 }
 
 /* ─── 12. CONTACT SECTION ────────────────────────────────────────────────── */
 .contact-section {
-    background: linear-gradient(180deg, var(--off-white) 0%, var(--light-gray) 100%);
+    background: linear-gradient(180deg, var(--app-bg) 0%, var(--app-surface-2) 100%);
     padding: 5rem 0;
     box-sizing: border-box;
 }
@@ -1237,11 +1361,13 @@ main { margin-top: 0; padding: 0; }
     display: flex;
     flex-direction: column;
     gap: .9rem;
-    background: var(--white);
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     padding: 2rem;
-    border-radius: var(--r-lg);
+    border-radius: var(--r-xl);
     box-shadow: var(--shadow-md);
-    border: 1px solid var(--mid-gray);
+    border: 1px solid var(--glass-border);
     position: relative;
     overflow: hidden;
 }
@@ -1250,7 +1376,7 @@ main { margin-top: 0; padding: 0; }
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--accent-cyan), var(--primary-color));
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
 }
 
 .info-card {
@@ -1258,21 +1384,21 @@ main { margin-top: 0; padding: 0; }
     align-items: center;
     gap: 1rem;
     padding: .85rem 1rem;
-    background: var(--off-white);
+    background: rgba(255,255,255,.50);
     border-radius: var(--r-md);
-    border: 1px solid var(--light-gray);
+    border: 1px solid var(--glass-border);
     transition: var(--transition);
 }
 .info-card:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-sm);
-    border-color: rgba(0,180,216,.25);
-    background: var(--white);
+    border-color: rgba(37,99,235,.25);
+    background: rgba(255,255,255,.75);
 }
 .info-icon {
     width: 40px;
     height: 40px;
-    background: linear-gradient(135deg, var(--primary-color), var(--accent-cyan));
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -1296,11 +1422,13 @@ main { margin-top: 0; padding: 0; }
 
 /* Contact form panel */
 .contact-form-container {
-    background: var(--white);
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     padding: 2rem;
-    border-radius: var(--r-lg);
+    border-radius: var(--r-xl);
     box-shadow: var(--shadow-md);
-    border: 1px solid var(--mid-gray);
+    border: 1px solid var(--glass-border);
     position: relative;
     overflow: hidden;
 }
@@ -1309,7 +1437,7 @@ main { margin-top: 0; padding: 0; }
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--primary-color), var(--accent-cyan));
+    background: linear-gradient(90deg, var(--primary-light), var(--accent-color));
 }
 .contact-form-container h4 {
     font-size: 1.25rem;
@@ -1382,8 +1510,8 @@ main { margin-top: 0; padding: 0; }
 .form-field select:focus,
 .form-field textarea:focus {
     outline: none !important;
-    border-color: var(--accent-cyan) !important;
-    box-shadow: 0 0 0 3px rgba(0,180,216,.15) !important;
+    border-color: var(--primary-light) !important;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.15) !important;
     background: var(--white) !important;
 }
 .form-field input::placeholder,
@@ -1436,7 +1564,7 @@ main { margin-top: 0; padding: 0; }
 #contact-submit:hover, button[form="contact-form"]:hover {
     filter: brightness(1.1);
     transform: translateY(-2px);
-    box-shadow: 0 6px 24px rgba(26,35,126,.35);
+    box-shadow: 0 6px 24px rgba(37,99,235,.40);
 }
 
 /* Legacy contact styles */
@@ -1513,7 +1641,7 @@ main { margin-top: 0; padding: 0; }
 
 /* ─── 13. FOOTER ─────────────────────────────────────────────────────────── */
 footer {
-    background: linear-gradient(155deg, var(--secondary-color) 0%, #0a1230 100%);
+    background: linear-gradient(155deg, rgb(2,6,23) 0%, rgb(10,15,40) 50%, rgb(15,23,42) 100%);
     color: var(--white);
     padding: 4rem 0 0;
     position: relative;
@@ -1524,7 +1652,9 @@ footer::before {
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--accent-cyan), var(--primary-light), var(--gold));
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-light), var(--accent-color), var(--gold));
+    background-size: 200% 100%;
+    animation: holo-shimmer 6s ease infinite;
 }
 footer::after {
     content: '';
@@ -1533,7 +1663,7 @@ footer::after {
     right: -120px;
     width: 400px;
     height: 400px;
-    background: radial-gradient(circle, rgba(0,180,216,.08) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(37,99,235,.08) 0%, transparent 70%);
     border-radius: 50%;
     pointer-events: none;
 }
@@ -1577,7 +1707,7 @@ footer::after {
     position: absolute;
     left: 0; bottom: 0;
     width: 32px; height: 2px;
-    background: var(--accent-cyan);
+    background: var(--primary-light);
     border-radius: 1px;
 }
 .footer-section p {
@@ -1593,7 +1723,7 @@ footer::after {
     transition: var(--transition);
 }
 .footer-section a:hover {
-    color: var(--accent-cyan);
+    color: var(--primary-light);
     padding-left: 4px;
 }
 .footer-logo { height: 38px; margin-bottom: .75rem; }
@@ -1614,10 +1744,10 @@ footer::after {
     transition: var(--transition);
 }
 .social-icon:hover {
-    background: var(--accent-cyan);
-    border-color: var(--accent-cyan);
+    background: var(--primary-color);
+    border-color: var(--primary-color);
     transform: translateY(-3px);
-    box-shadow: 0 4px 16px rgba(0,180,216,.40);
+    box-shadow: 0 4px 16px rgba(37,99,235,.45);
 }
 
 /* Footer bottom bar */
@@ -1638,7 +1768,7 @@ footer::after {
     right: 32px;
     width: 48px;
     height: 48px;
-    background: linear-gradient(135deg, var(--primary-color), var(--accent-cyan));
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
     color: var(--white);
     border: none;
     border-radius: 50%;
@@ -1651,10 +1781,10 @@ footer::after {
     visibility: hidden;
     transition: var(--transition);
     z-index: 999;
-    box-shadow: 0 4px 16px rgba(0,180,216,.40);
+    box-shadow: 0 4px 16px rgba(37,99,235,.45);
 }
 .back-to-top.show { opacity: 1; visibility: visible; }
-.back-to-top:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,180,216,.55); }
+.back-to-top:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(37,99,235,.60); }
 
 /* ─── 15. ALERT / PAGE ALERT ─────────────────────────────────────────────── */
 .alert {
@@ -1672,7 +1802,7 @@ footer::after {
 }
 @keyframes slideIn  { from { transform: translateX(120%); } to { transform: translateX(0); } }
 @keyframes slideOut { from { transform: translateX(0); }   to { transform: translateX(120%); } }
-@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(0,180,216,.5); } 50% { box-shadow: 0 0 0 12px rgba(0,180,216,0); } }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(37,99,235,.5); } 50% { box-shadow: 0 0 0 12px rgba(37,99,235,0); } }
 
 .animate-in {
     animation: fadeInUp .65s ease both;
@@ -1689,12 +1819,15 @@ footer::after {
         height: calc(100vh - var(--nav-h));
         width: 72%;
         max-width: 280px;
-        background: var(--white);
+        background: rgba(251,250,247,.97);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
         flex-direction: column;
         justify-content: center;
         align-items: center;
         transition: right .45s cubic-bezier(.25,.46,.45,.94);
-        box-shadow: -8px 0 32px rgba(26,35,126,.12);
+        box-shadow: -8px 0 32px rgba(37,99,235,.12);
+        border-left: 1px solid var(--app-border);
         gap: .25rem;
     }
     .nav-menu.active { right: 0; }
