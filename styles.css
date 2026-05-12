@@ -88,7 +88,7 @@ body {
     line-height: 1.6;
     color: var(--dark-color);
     background: var(--app-bg);
-    padding-top: 0;
+    padding-top: var(--nav-h);
     overflow-x: hidden;
 }
 
@@ -275,45 +275,30 @@ header {
     top: 0;
     width: 100%;
     height: var(--nav-h);
-    background: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow: none;
-    border-bottom: none;
+    background: rgba(255,255,255,.97);
+    backdrop-filter: blur(16px) saturate(1.6);
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    box-shadow: 0 1px 0 rgba(0,0,0,.07), 0 2px 12px rgba(0,0,0,.06);
+    border-bottom: 1px solid rgba(0,0,0,.06);
     z-index: 1000;
     display: flex;
     align-items: center;
-    transition: background .45s cubic-bezier(.4,0,.2,1), box-shadow .45s cubic-bezier(.4,0,.2,1);
+    transition:
+        background   .4s cubic-bezier(.4,0,.2,1),
+        box-shadow   .4s cubic-bezier(.4,0,.2,1),
+        height       .4s cubic-bezier(.4,0,.2,1),
+        padding      .4s cubic-bezier(.4,0,.2,1);
 }
-/* Default (hero/top) state: white text/logo over dark hero */
+/* Normal (dark) text for white header */
 header .nav-logo .logo-img,
-header .nav-logo .logo-text {
-    filter: brightness(0) invert(1);
-    transition: filter .45s ease;
-}
-header .nav-menu li a {
-    color: rgba(255,255,255,.82);
-}
+header .nav-logo .logo-text { filter: none; transition: filter .4s ease; }
+header .nav-menu li a        { color: var(--dark-gray); }
 header .nav-menu li a:hover,
-header .nav-menu li a.active {
-    color: #fff;
-    background: rgba(255,255,255,.12);
-}
-header .nav-menu li a::after { background: rgba(255,255,255,.7); }
-header .language-btn {
-    color: rgba(255,255,255,.82);
-    border-color: rgba(255,255,255,.30);
-}
-header .language-btn:hover {
-    background: rgba(255,255,255,.12);
-    border-color: rgba(255,255,255,.55);
-    color: #fff;
-}
-header .hamburger .bar { background: #fff; }
-header.scrolled {
-    box-shadow: 0 1px 0 var(--app-border), var(--shadow-md);
-    background: rgba(251,250,247,.97);
-}
+header .nav-menu li a.active { color: var(--primary-color); background: rgba(37,99,235,.07); }
+header .nav-menu li a::after { background: var(--primary-color); }
+header .language-btn         { color: var(--dark-gray); border-color: var(--mid-gray); }
+header .language-btn:hover   { background: rgba(37,99,235,.07); color: var(--primary-color); border-color: var(--primary-color); }
+header .hamburger .bar       { background: var(--dark-color); }
 
 .navbar {
     display: flex;
@@ -494,6 +479,8 @@ header.scrolled {
 
 /* ─── 7. HERO SECTION ────────────────────────────────────────────────────── */
 main { margin-top: 0; padding: 0; }
+/* Hero overlaps header — pull it up by nav-h since body has padding-top */
+section.hero { margin-top: calc(-1 * var(--nav-h)); }
 
 .hero {
     position: relative;
@@ -1934,38 +1921,30 @@ footer::after {
     pointer-events: none;
 }
 
-/* ─── CHAMELEON NAVBAR ───────────────────────────────────────────────────── */
-
-/* ── FLOATING PILL — frosted glass pill on scroll ── */
+/* ─── SCROLL: FLOATING PILL ─────────────────────────────────────────────── */
 header.floating {
     background: transparent !important;
     box-shadow: none !important;
     border-bottom: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     padding: 0 1.5rem;
+    height: var(--nav-h);
 }
 header.floating .navbar {
-    background: rgba(251,250,247,.88);
-    backdrop-filter: blur(28px) saturate(2);
-    -webkit-backdrop-filter: blur(28px) saturate(2);
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(28px) saturate(1.8);
+    -webkit-backdrop-filter: blur(28px) saturate(1.8);
     border-radius: 50px;
     margin: 10px auto;
     max-width: 1220px;
     width: 100%;
     padding: 0 1.75rem;
     height: 52px;
-    box-shadow: 0 8px 32px rgba(0,0,0,.10), 0 0 0 1px rgba(216,211,204,.55);
-    border: 1px solid rgba(255,255,255,.75);
+    box-shadow: 0 4px 24px rgba(0,0,0,.10), 0 0 0 1px rgba(0,0,0,.06);
+    border: 1px solid rgba(255,255,255,.8);
     transition: background .35s, box-shadow .35s;
 }
-/* Restore normal logo/link colors in pill state */
-header.floating .nav-logo .logo-img,
-header.floating .nav-logo .logo-text {
-    filter: none;
-    transition: filter .45s ease;
-}
-header.floating .nav-menu li a { color: var(--dark-gray); }
-header.floating .language-btn   { color: var(--dark-gray); border-color: var(--mid-gray); }
-header.floating .hamburger .bar { background: var(--primary-color); }
 
 /* ─── HERO BLOBS ────────────────────────────────────────────────────────── */
 .hero-blob {
