@@ -1890,10 +1890,70 @@ footer::after {
    MODERN UPGRADES v5.1 — Floating nav · Blobs · Scroll reveal · Bento · Tilt
    ═══════════════════════════════════════════════════════════════════════════ */
 
-/* ─── FLOATING PILL NAVBAR ──────────────────────────────────────────────── */
-header {
-    transition: background .35s ease, box-shadow .35s ease, border-color .35s ease, padding .35s ease;
+/* ─── BRAND LINE (always-visible gradient accent at viewport top) ────────── */
+.brand-line {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg,
+        var(--primary-color),
+        var(--primary-light),
+        var(--accent-color),
+        var(--gold),
+        var(--primary-light),
+        var(--primary-color)
+    );
+    background-size: 300% 100%;
+    animation: holo-shimmer 8s ease infinite;
+    z-index: 1100;
+    pointer-events: none;
 }
+
+/* ─── CHAMELEON NAVBAR ───────────────────────────────────────────────────── */
+header {
+    transition:
+        background .45s cubic-bezier(.4,0,.2,1),
+        box-shadow  .45s cubic-bezier(.4,0,.2,1),
+        border-color .45s cubic-bezier(.4,0,.2,1),
+        padding .45s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── State 1: AT TOP — transparent, floats over dark hero ── */
+header.at-top {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-bottom: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+header.at-top .nav-logo .logo-img,
+header.at-top .nav-logo .logo-text {
+    filter: brightness(0) invert(1);
+    transition: filter .45s ease;
+}
+header.at-top .nav-menu li a {
+    color: rgba(255,255,255,.82);
+}
+header.at-top .nav-menu li a:hover,
+header.at-top .nav-menu li a.active {
+    color: #fff;
+    background: rgba(255,255,255,.12);
+}
+header.at-top .nav-menu li a::after {
+    background: rgba(255,255,255,.7);
+}
+header.at-top .language-btn {
+    color: rgba(255,255,255,.82);
+    border-color: rgba(255,255,255,.30);
+}
+header.at-top .language-btn:hover {
+    background: rgba(255,255,255,.12);
+    border-color: rgba(255,255,255,.55);
+    color: #fff;
+}
+header.at-top .hamburger .bar { background: #fff; }
+
+/* ── State 2: FLOATING PILL — frosted glass pill on scroll ── */
 header.floating {
     background: transparent !important;
     box-shadow: none !important;
@@ -1914,6 +1974,15 @@ header.floating .navbar {
     border: 1px solid rgba(255,255,255,.75);
     transition: background .35s, box-shadow .35s;
 }
+/* Restore normal logo/link colors in pill state */
+header.floating .nav-logo .logo-img,
+header.floating .nav-logo .logo-text {
+    filter: none;
+    transition: filter .45s ease;
+}
+header.floating .nav-menu li a { color: var(--dark-gray); }
+header.floating .language-btn   { color: var(--dark-gray); border-color: var(--mid-gray); }
+header.floating .hamburger .bar { background: var(--primary-color); }
 
 /* ─── HERO BLOBS ────────────────────────────────────────────────────────── */
 .hero-blob {
