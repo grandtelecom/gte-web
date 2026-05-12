@@ -16,9 +16,10 @@ const { hashPasswordBcrypt } = require('./lib/auth-utils');
 const { authMiddleware, cleanExpiredSessions, restoreActiveSessions } = require('./middleware/auth');
 const { csrfMiddleware } = require('./middleware/csrf');
 const { router: authRouter, loginHandler, handleLogout, SUPERADMIN_USERNAME } = require('./routes/auth');
-const contentRouter = require('./routes/content');
-const usersRouter   = require('./routes/users');
-const uploadRouter  = require('./routes/upload');
+const contentRouter  = require('./routes/content');
+const usersRouter    = require('./routes/users');
+const uploadRouter   = require('./routes/upload');
+const messagesRouter = require('./routes/messages');
 
 // ── Produksiyada TOKEN_SECRET mütləq təyin edilməlidir ──────────────────────
 if (process.env.NODE_ENV === 'production' && !process.env.TOKEN_SECRET) {
@@ -107,7 +108,7 @@ app.use((req, res, next) => {
 app.use('/api/login', authLimiter);
 
 // ── CSRF — login/logout/verify/me exempt; refresh requires CSRF ────────────
-const CSRF_EXEMPT = new Set(['/api/login', '/api/logout', '/api/auth/logout', '/api/auth/verify', '/api/auth/me']);
+const CSRF_EXEMPT = new Set(['/api/login', '/api/logout', '/api/auth/logout', '/api/auth/verify', '/api/auth/me', '/api/messages']);
 app.use((req, res, next) => {
     if (CSRF_EXEMPT.has(req.path)) return next();
     return csrfMiddleware(req, res, next);
@@ -121,9 +122,10 @@ app.post('/api/login',       authLimiter, loginHandler);        // legacy endpoi
 app.post('/api/logout',      authMiddleware, handleLogout);     // legacy endpoint alias
 app.post('/api/auth/logout', authMiddleware, handleLogout);
 
-app.use('/api/content', contentRouter);
-app.use('/api/users',   usersRouter);
-app.use('/api/upload',  uploadRouter);
+app.use('/api/content',  contentRouter);
+app.use('/api/users',    usersRouter);
+app.use('/api/upload',   uploadRouter);
+app.use('/api/messages', messagesRouter);
 
 // ── Static frontend ─────────────────────────────────────────────────────────
 const publicDir = path.join(__dirname, '..');

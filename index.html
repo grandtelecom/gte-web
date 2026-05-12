@@ -4,41 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grand Telecom - Sürətli İnternet Həlləri</title>
-    <!-- CONFIG qlobal obyektini yalnız js/config.js təmin edəcək; burada heç nə elan etmirik ki, təkrar const xətası olmasın. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="styles.css?v=5.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="styles.css?v=5.1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
 </head>
 <body>
 
+    <!-- ═══ HEADER ════════════════════════════════════════════════════════ -->
     <header>
         <nav class="navbar">
             <div class="nav-container">
-                <div class="nav-logo" onclick="window.location.href='#home'" style="cursor: pointer;">
+                <div class="nav-logo" onclick="window.location.href='#home'">
                     <img src="Best1.svg" alt="Grand Telecom" class="logo-img">
                     <img src="Best2.svg" alt="Grand Telecom" class="logo-text">
                 </div>
                 <ul class="nav-menu">
-                    <li class="nav-item">
-                        <a href="#home" class="nav-link">Ana Səhifə</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#campaigns" class="nav-link">Kampaniyalar</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#tariffs" class="nav-link">Tariflər</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#about" class="nav-link">Haqqımızda</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#contact" class="nav-link">Əlaqə</a>
-                    </li>
-                    <li class="nav-item">
-                        
-                    </li>
+                    <li class="nav-item"><a href="#home"      class="nav-link">Ana Səhifə</a></li>
+                    <li class="nav-item"><a href="#campaigns" class="nav-link">Kampaniyalar</a></li>
+                    <li class="nav-item"><a href="#tariffs"   class="nav-link">Tariflər</a></li>
+                    <li class="nav-item"><a href="#about"     class="nav-link">Haqqımızda</a></li>
+                    <li class="nav-item"><a href="#contact"   class="nav-link">Əlaqə</a></li>
                 </ul>
                 <div class="language-selector">
                     <div class="language-dropdown">
@@ -48,22 +35,10 @@
                             <i class="fas fa-chevron-down"></i>
                         </button>
                         <div class="language-options" id="languageOptions">
-                            <div class="language-option" data-lang="az">
-                                <span class="flag">🇦🇿</span>
-                                <span>Azərbaycan</span>
-                            </div>
-                            <div class="language-option" data-lang="tr">
-                                <span class="flag">🇹🇷</span>
-                                <span>Türkçe</span>
-                            </div>
-                            <div class="language-option" data-lang="en">
-                                <span class="flag">🇺🇸</span>
-                                <span>English</span>
-                            </div>
-                            <div class="language-option" data-lang="ru">
-                                <span class="flag">🇷🇺</span>
-                                <span>Русский</span>
-                            </div>
+                            <div class="language-option" data-lang="az"><span class="flag">🇦🇿</span><span>Azərbaycan</span></div>
+                            <div class="language-option" data-lang="tr"><span class="flag">🇹🇷</span><span>Türkçe</span></div>
+                            <div class="language-option" data-lang="en"><span class="flag">🇺🇸</span><span>English</span></div>
+                            <div class="language-option" data-lang="ru"><span class="flag">🇷🇺</span><span>Русский</span></div>
                         </div>
                     </div>
                 </div>
@@ -76,25 +51,38 @@
         </nav>
     </header>
 
-
     <main>
-        
+
+        <!-- ═══ HERO ══════════════════════════════════════════════════════ -->
         <section id="home" class="hero">
+            <!-- Animated blobs -->
+            <div class="hero-blob hero-blob-1"></div>
+            <div class="hero-blob hero-blob-2"></div>
+            <div class="hero-blob hero-blob-3"></div>
+            <!-- Noise + spotlight -->
+            <div class="hero-noise"></div>
+            <div class="hero-spotlight" id="hero-spotlight"></div>
             <div class="hero-overlay"></div>
+
             <div class="hero-content">
-                <div class="hero-text">
-                    <span class="hero-badge"><i class="fas fa-wifi"></i> Azərbaycanda Güvənilir İnternet</span>
+                <!-- Left: text -->
+                <div class="hero-text" data-reveal>
+                    <span class="hero-badge">
+                        <span class="badge-dot"></span>
+                        Azərbaycanda Güvənilir İnternet
+                    </span>
                     <h1 id="hero-title">Yüklənir...</h1>
                     <p id="hero-subtitle">Yüklənir...</p>
                     <p id="hero-description">Yüklənir...</p>
                     <div class="hero-buttons" id="hero-buttons"></div>
+
                     <div class="hero-stats">
                         <div class="hero-stat">
-                            <div class="hero-stat-value">10 000+</div>
+                            <div class="hero-stat-value" data-count="10000" data-suffix="+">10 000+</div>
                             <div class="hero-stat-label">Aktiv abunəçi</div>
                         </div>
                         <div class="hero-stat">
-                            <div class="hero-stat-value">99.9%</div>
+                            <div class="hero-stat-value" data-count="99.9" data-suffix="%">99.9%</div>
                             <div class="hero-stat-label">Uptime zəmanəti</div>
                         </div>
                         <div class="hero-stat">
@@ -103,194 +91,231 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Right: visual orb -->
+                <div class="hero-visual">
+                    <div class="hero-orb">
+                        <div class="orb-ring ring-1"></div>
+                        <div class="orb-ring ring-2"></div>
+                        <div class="orb-ring ring-3"></div>
+                        <div class="orb-core"><i class="fas fa-wifi"></i></div>
+                        <div class="hero-float-cards">
+                            <div class="hero-float-card float-card-1">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <div><div class="fc-value">1 Gbps</div><div class="fc-label">Maks. sürət</div></div>
+                            </div>
+                            <div class="hero-float-card float-card-2">
+                                <i class="fas fa-shield-alt"></i>
+                                <div><div class="fc-value">99.9%</div><div class="fc-label">Uptime</div></div>
+                            </div>
+                            <div class="hero-float-card float-card-3">
+                                <i class="fas fa-headset"></i>
+                                <div><div class="fc-value">24/7</div><div class="fc-label">Dəstək</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        
-
+        <!-- ═══ CAMPAIGNS ═════════════════════════════════════════════════ -->
         <section id="campaigns" class="campaigns">
             <div class="campaigns-content">
-                <div class="section-header">
+                <div class="section-header" data-reveal>
+                    <span class="section-badge"><i class="fas fa-tags"></i> Xüsusi Təkliflər</span>
                     <h2 id="campaigns-title">Kampaniyalarımız</h2>
                     <p id="campaigns-subtitle">Sizə təklif etdiyimiz kampaniyalar</p>
                 </div>
                 <div class="campaigns-grid" id="campaigns-grid">
-                    <!-- Campaigns will be loaded here dynamically -->
+                    <!-- Dynamically loaded -->
                 </div>
             </div>
         </section>
 
+        <!-- ═══ TARIFFS ════════════════════════════════════════════════════ -->
         <section id="tariffs" class="tariffs">
             <div class="tariffs-content">
-                <div class="section-header">
+                <div class="section-header" data-reveal>
+                    <span class="section-badge"><i class="fas fa-wifi"></i> İnternet Paketləri</span>
                     <h2>Tariflər</h2>
                     <p class="tariffs-subtitle">Sizə uyğun tarifdən seçin</p>
                 </div>
                 <div class="tariffs-grid" id="tariff-cards-container">
-                    <div class="tariff-card">
-                        <div class="tariff-icon">
-                            <i class="fas fa-rocket"></i>
+                    <!-- Static fallback (overwritten by JS) -->
+                    <div class="tariff-card tilt-card" data-reveal data-reveal-delay="1">
+                        <div class="tariff-card-inner">
+                            <div class="tariff-icon"><i class="fas fa-rocket"></i></div>
+                            <h3>Başlanğıc</h3>
+                            <div class="tariff-price">29₼<span>/ay</span></div>
+                            <div class="speed">50 Mbps</div>
+                            <ul class="tariff-features">
+                                <li>50 Mbps internet sürəti</li>
+                                <li>Limitsiz trafik</li>
+                                <li>Pulsuz Wi-Fi router</li>
+                                <li>24/7 texniki dəstək</li>
+                                <li>Pulsuz quraşdırma</li>
+                            </ul>
+                            <button class="tariff-button" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Seç</button>
                         </div>
-                        <h3>Başlanğıc</h3>
-                        <div class="tariff-price">29₼<span>/ay</span></div>
-                        <div class="speed">50 Mbps</div>
-                        <ul class="tariff-features">
-                            <li>50 Mbps internet sürəti</li>
-                            <li>Limitsiz trafik</li>
-                            <li>Pulsuz Wi-Fi router</li>
-                            <li>24/7 texniki dəstək</li>
-                            <li>Pulsuz quraşdırma</li>
-                        </ul>
                     </div>
-                    <div class="tariff-card featured">
-                        <div class="popular-badge">Populyar</div>
-                        <div class="tariff-icon featured-icon">
-                            <i class="fas fa-star"></i>
+                    <div class="tariff-card featured tilt-card" data-reveal data-reveal-delay="2">
+                        <div class="tariff-card-inner">
+                            <div class="popular-badge">Populyar</div>
+                            <div class="tariff-icon featured-icon"><i class="fas fa-star"></i></div>
+                            <h3>Standart</h3>
+                            <div class="tariff-price">49₼<span>/ay</span></div>
+                            <div class="speed">100 Mbps</div>
+                            <ul class="tariff-features">
+                                <li>100 Mbps internet sürəti</li>
+                                <li>Limitsiz trafik</li>
+                                <li>Pulsuz Wi-Fi router</li>
+                                <li>50+ IPTV kanalı</li>
+                                <li>24/7 texniki dəstək</li>
+                                <li>Pulsuz quraşdırma</li>
+                            </ul>
+                            <button class="tariff-button" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Seç</button>
                         </div>
-                        <h3>Standart</h3>
-                        <div class="tariff-price">49₼<span>/ay</span></div>
-                        <div class="speed">100 Mbps</div>
-                        <ul class="tariff-features">
-                            <li>100 Mbps internet sürəti</li>
-                            <li>Limitsiz trafik</li>
-                            <li>Pulsuz Wi-Fi router</li>
-                            <li>50+ IPTV kanalı</li>
-                            <li>24/7 texniki dəstək</li>
-                            <li>Pulsuz quraşdırma</li>
-                        </ul>
                     </div>
-                    <div class="tariff-card">
-                        <div class="tariff-icon">
-                            <i class="fas fa-crown"></i>
+                    <div class="tariff-card tilt-card" data-reveal data-reveal-delay="3">
+                        <div class="tariff-card-inner">
+                            <div class="tariff-icon"><i class="fas fa-crown"></i></div>
+                            <h3>Premium</h3>
+                            <div class="tariff-price">79₼<span>/ay</span></div>
+                            <div class="speed">500 Mbps</div>
+                            <ul class="tariff-features">
+                                <li>500 Mbps internet sürəti</li>
+                                <li>Limitsiz trafik</li>
+                                <li>Premium Wi-Fi router</li>
+                                <li>200+ IPTV kanalı</li>
+                                <li>VoIP telefon xidməti</li>
+                                <li>24/7 VIP dəstək</li>
+                                <li>Pulsuz quraşdırma</li>
+                            </ul>
+                            <button class="tariff-button" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Seç</button>
                         </div>
-                        <h3>Premium</h3>
-                        <div class="tariff-price">79₼<span>/ay</span></div>
-                        <div class="speed">500 Mbps</div>
-                        <ul class="tariff-features">
-                            <li>500 Mbps internet sürəti</li>
-                            <li>Limitsiz trafik</li>
-                            <li>Premium Wi-Fi router</li>
-                            <li>200+ IPTV kanalı</li>
-                            <li>VoIP telefon xidməti</li>
-                            <li>24/7 VIP dəstək</li>
-                            <li>Pulsuz quraşdırma</li>
-                        </ul>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- ═══ ABOUT ══════════════════════════════════════════════════════ -->
         <section id="about" class="about">
             <div class="about-content">
-                <div class="section-header">
+                <div class="section-header" data-reveal>
+                    <span class="section-badge"><i class="fas fa-building"></i> Biz kimik?</span>
                     <h2 id="about-title">Haqqımızda</h2>
                     <p id="about-subtitle">Grand Telecom haqqında məlumat</p>
                 </div>
-                <div class="about-intro">
-                    <p class="about-description" id="about-description">2015-ci ildən fəaliyyət göstərən Grand Telecom, Azərbaycanda telekommunikasiya sahəsində aparıcı şirkətlərdən biridir. Müştərilərimizə yüksək keyfiyyətli internet, televiziya və telefon xidmətləri təqdim edirik.</p>
-                </div>
-                
 
-                <div class="about-features">
-                    <div class="feature">
-                        <div class="feature-icon">
-                            🎯
+                <div class="bento-features">
+                    <!-- Main dark card: description + stats -->
+                    <div class="bento-cell bento-cell-main bento-dark" data-reveal>
+                        <div class="bento-icon">🌐</div>
+                        <p class="about-description" id="about-description">
+                            2015-ci ildən fəaliyyət göstərən Grand Telecom, Azərbaycanda telekommunikasiya sahəsində aparıcı şirkətlərdən biridir. Müştərilərimizə yüksək keyfiyyətli internet, televiziya və telefon xidmətləri təqdim edirik.
+                        </p>
+                        <div class="bento-stats">
+                            <div class="bento-stat">
+                                <div class="bento-stat-num" data-count="10" data-suffix="+">10+</div>
+                                <div class="bento-stat-label">İl təcrübə</div>
+                            </div>
+                            <div class="bento-stat">
+                                <div class="bento-stat-num" data-count="10000" data-suffix="+">10K+</div>
+                                <div class="bento-stat-label">Aktiv abunəçi</div>
+                            </div>
+                            <div class="bento-stat">
+                                <div class="bento-stat-num" data-count="99.9" data-suffix="%">99.9%</div>
+                                <div class="bento-stat-label">Uptime</div>
+                            </div>
                         </div>
+                    </div>
+
+                    <!-- Side highlight card -->
+                    <div class="bento-cell bento-cell-side bento-highlight" data-reveal data-reveal-delay="1">
+                        <div class="bento-icon">⚡</div>
+                        <h3>Niyə bizi seçin?</h3>
+                        <p id="values-text">Azərbaycanda ən etibarlı internet infrastrukturu, 24/7 texniki dəstək, rəqabətli qiymətlər və şəffaf müqavilə şərtləri.</p>
+                    </div>
+
+                    <!-- Mission card -->
+                    <div class="bento-cell bento-cell-half" data-reveal data-reveal-delay="2">
+                        <div class="bento-icon">🎯</div>
                         <h3>Missiyamız</h3>
                         <p id="mission-text">Müştərilərimizə ən yüksək keyfiyyətli internet və rabitə xidmətləri təqdim etmək, onların rəqəmsal həyatını asanlaşdırmaq və inkişaf etdirmək.</p>
                     </div>
-                    <div class="feature">
-                        <div class="feature-icon">
-                            🌐
-                        </div>
+
+                    <!-- Vision card -->
+                    <div class="bento-cell bento-cell-half" data-reveal data-reveal-delay="3">
+                        <div class="bento-icon">🏅</div>
                         <h3>Vizyonumuz</h3>
                         <p id="vision-text">Azərbaycanda rəqəmsal transformasiyanın aparıcı qüvvəsi olmaq və ölkəmizin informasiya cəmiyyətinə keçidində əsas rol oynamaq.</p>
-                    </div>
-                    <div class="feature">
-                        <div class="feature-icon">
-                            🏅
-                        </div>
-                        <h3>Dəyərlərimiz</h3>
-                        <p id="values-text"></p>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- ═══ CONTACT ════════════════════════════════════════════════════ -->
         <section id="contact" class="contact-section">
             <div class="container">
-                <div class="section-header">
+                <div class="section-header" data-reveal>
+                    <span class="section-badge"><i class="fas fa-envelope"></i> Əlaqə</span>
                     <h2>Bizimlə əlaqə</h2>
                     <p>Suallarınız var? Bizə yazın və tezliklə cavab alın</p>
                 </div>
-                
+
                 <div class="contact-wrapper">
                     <!-- Contact Information -->
-                    <div class="contact-info">
+                    <div class="contact-info" data-reveal data-reveal-delay="1">
                         <div class="info-card">
-                            <div class="info-icon">
-                                <i class="fas fa-phone"></i>
-                            </div>
+                            <div class="info-icon"><i class="fas fa-phone"></i></div>
                             <div class="info-content">
                                 <h4>Telefon</h4>
-                                <div id="contact-phones">
-                                    <a href="tel:+994125550000">+994 12 555 00 00</a>
-                                </div>
+                                <div id="contact-phones"><a href="tel:+994125550000">+994 12 555 00 00</a></div>
                             </div>
                         </div>
-                        
                         <div class="info-card">
-                            <div class="info-icon">
-                                <i class="fas fa-envelope"></i>
-                            </div>
+                            <div class="info-icon"><i class="fas fa-envelope"></i></div>
                             <div class="info-content">
                                 <h4>E-mail</h4>
                                 <span id="contact-email">info@grandtelecom.az</span>
                             </div>
                         </div>
-                        
                         <div class="info-card">
-                            <div class="info-icon">
-                                <i class="fas fa-map-marker-alt"></i>
-                            </div>
+                            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
                             <div class="info-content">
                                 <h4>Ünvan</h4>
                                 <span id="contact-address">Bakı şəhəri</span>
                             </div>
                         </div>
-                        
                         <div class="info-card">
-                            <div class="info-icon">
-                                <i class="fas fa-clock"></i>
-                            </div>
+                            <div class="info-icon"><i class="fas fa-clock"></i></div>
                             <div class="info-content">
                                 <h4>İş saatları</h4>
                                 <span id="contact-hours">Hər gün 09:00-18:00</span>
                             </div>
                         </div>
                     </div>
-                    
+
                     <!-- Contact Form -->
-                    <div class="contact-form-container">
+                    <div class="contact-form-container" data-reveal data-reveal-delay="2">
                         <h4>Təklif və Şikayətinizi bildirin</h4>
                         <form id="contact-form" class="contact-form" novalidate>
                             <div class="form-row">
                                 <div class="form-field">
                                     <label for="contact-name">Ad və Soyad</label>
-                                    <input type="text" id="contact-name" name="name" required>
+                                    <input type="text" id="contact-name" name="name" required placeholder="Adınız Soyadınız">
                                     <span class="error-message" id="name-error"></span>
                                 </div>
                                 <div class="form-field">
                                     <label for="contact-email-input">E-mail</label>
-                                    <input type="email" id="contact-email-input" name="email" required>
+                                    <input type="email" id="contact-email-input" name="email" required placeholder="email@nümunə.az">
                                     <span class="error-message" id="email-error"></span>
                                 </div>
                             </div>
-                            
                             <div class="form-row">
                                 <div class="form-field">
                                     <label for="contact-phone-input">Telefon</label>
-                                    <input type="tel" id="contact-phone-input" name="phone" placeholder="501234567" maxlength="9" pattern="[1-9][0-9]{8}" title="9 rəqəm, 0 ilə başlamamalı">
+                                    <input type="tel" id="contact-phone-input" name="phone" placeholder="501234567" maxlength="9">
                                     <span class="error-message" id="phone-error"></span>
                                 </div>
                                 <div class="form-field">
@@ -306,15 +331,16 @@
                                     <span class="error-message" id="subject-error"></span>
                                 </div>
                             </div>
-                            
                             <div class="form-field">
                                 <label for="contact-message">Mesajınız</label>
-                                <textarea id="contact-message" name="message" rows="3" required></textarea>
+                                <textarea id="contact-message" name="message" rows="3" required placeholder="Mesajınızı buraya yazın..."></textarea>
                                 <span class="error-message" id="message-error"></span>
                             </div>
-                            
+
+                            <button type="submit" id="contact-submit">
+                                <i class="fas fa-paper-plane"></i> Göndər
+                            </button>
                         </form>
-                        
                         <div id="form-status" class="form-status" role="alert"></div>
                     </div>
                 </div>
@@ -322,7 +348,9 @@
         </section>
     </main>
 
+    <!-- ═══ FOOTER ════════════════════════════════════════════════════════ -->
     <footer>
+        <div class="footer-glow"></div>
         <div class="footer-content">
             <div class="footer-section">
                 <img src="Best2.svg" alt="Grand Telecom" class="footer-logo">
@@ -373,648 +401,515 @@
     </button>
 
     <script>
-        // Complete Chrome extension error elimination
-        (function() {
-            'use strict';
-            
-            const isExtensionError = (msg) => {
-                if (!msg) return false;
-                const str = String(msg).toLowerCase();
-                return str.includes('runtime.lasterror') || 
-                       str.includes('message port') || 
-                       str.includes('unchecked runtime') ||
-                       str.includes('extension') ||
-                       str.includes('chrome-extension');
-            };
-
-            const OriginalError = window.Error;
-            window.Error = function(message, ...args) {
-                if (isExtensionError(message)) {
-                    return {};
-                }
-                return new OriginalError(message, ...args);
-            };
-            window.Error.prototype = OriginalError.prototype;
-
-            const originalConsole = { ...console };
-            ['error', 'warn', 'log', 'info', 'debug'].forEach(method => {
-                console[method] = function(...args) {
-                    const msg = args.join(' ');
-                    if (!isExtensionError(msg)) {
-                        originalConsole[method].apply(console, args);
-                    }
-                };
-            });
-
-            window.onerror = function(message, source, lineno, colno, error) {
-                return isExtensionError(message);
-            };
-
-            const originalAddEventListener = EventTarget.prototype.addEventListener;
-            EventTarget.prototype.addEventListener = function(type, listener, options) {
-                if (type === 'error') {
-                    const wrappedListener = function(e) {
-                        if (isExtensionError(e.message || e.error?.message)) {
-                            e.stopPropagation();
-                            e.preventDefault();
-                            return;
-                        }
-                        if (listener) listener.call(this, e);
-                    };
-                    return originalAddEventListener.call(this, type, wrappedListener, options);
-                }
-                return originalAddEventListener.call(this, type, listener, options);
-            };
-
-            window.addEventListener('unhandledrejection', function(e) {
-                if (isExtensionError(e.reason?.message || e.reason)) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                }
-            });
-
-            try {
-                delete window.chrome;
-                Object.defineProperty(window, 'chrome', {
-                    get: () => undefined,
-                    set: () => {},
-                    configurable: false,
-                    enumerable: false
-                });
-            } catch (e) {
-                // Ignore if we can't delete chrome
-            }
-        })();
-
-        // Hero background click -> scroll to Services
-        function initHeroScroll() {
-            const hero = document.querySelector('.hero');
-            const campaigns = document.getElementById('campaigns');
-            if (!hero || !campaigns) return;
-
-            hero.addEventListener('click', function(e) {
-                // Do not intercept clicks on buttons, links, or interactive elements
-                if (e.target.closest('a, button, .cta-button, .language-dropdown, .language-selector')) {
-                    return;
-                }
-                campaigns.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
-        }
-
-
-        // Show alert message function
-        function showAlert(message, type) {
-            const existingAlerts = document.querySelectorAll('.page-alert');
-            existingAlerts.forEach(alert => alert.remove());
-
-            const alertDiv = document.createElement('div');
-            alertDiv.className = `page-alert alert-${type}`;
-            alertDiv.innerHTML = `
-                <div class="alert-content">
-                    <span class="alert-text">${message}</span>
-                    <button class="alert-close" onclick="this.parentElement.parentElement.remove()">×</button>
-                </div>
-            `;
-
-            alertDiv.style.cssText = `
-                position: fixed;
-                top: 80px;
-                left: 50%;
-                transform: translateX(-50%);
-                z-index: 9999;
-                padding: 15px 25px;
-                border-radius: 8px;
-                font-weight: bold;
-                text-align: center;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-                animation: slideDown 0.3s ease-out;
-                max-width: 90%;
-                word-wrap: break-word;
-            `;
-
-            const colors = {
-                success: { bg: '#d4edda', border: '#c3e6cb', text: '#155724' },
-                error: { bg: '#f8d7da', border: '#f5c6cb', text: '#721c24' },
-                warning: { bg: '#fff3cd', border: '#ffeaa7', text: '#856404' },
-                info: { bg: '#d1ecf1', border: '#bee5eb', text: '#0c5460' },
-                danger: { bg: '#f8d7da', border: '#f5c6cb', text: '#721c24' }
-            };
-
-            const color = colors[type] || colors.info;
-            alertDiv.style.backgroundColor = color.bg;
-            alertDiv.style.borderLeft = `4px solid ${color.border}`;
-            alertDiv.style.color = color.text;
-
-            document.body.appendChild(alertDiv);
-
-            setTimeout(() => {
-                if (alertDiv.parentNode) {
-                    alertDiv.style.opacity = '0';
-                    setTimeout(() => alertDiv.remove(), 300);
-                }
-            }, 5000);
-        }
-
-        // Backend fetch helper with multi-port fallback (3001 -> 3002 -> 3000)
-        function getCandidateBaseUrls() {
-            const base = CONFIG.API_BASE_URL;
-            const urls = [];
-            if (typeof base === 'string' && base) urls.push(base);
-            // Also include a variant without trailing /api if present
-            if (typeof base === 'string' && base.endsWith('/api')) {
-                urls.push(base.replace(/\/?api$/, ''));
-            }
-            // Swap between 3001 and 3002
-            if (typeof base === 'string') {
-                if (base.includes(':3001')) urls.push(base.replace(':3001', ':3002'));
-                else if (base.includes(':3002')) urls.push(base.replace(':3002', ':3001'));
-                else urls.push('http://localhost:3001', 'http://localhost:3002');
-            } else {
-                urls.push('http://localhost:3001', 'http://localhost:3002');
-            }
-            // Add PowerShell HTML server (3000)
-            if (!urls.includes('http://localhost:3000')) urls.push('http://localhost:3000');
-            // De-duplicate
-            return Array.from(new Set(urls));
-        }
-
-        async function fetchWithPortFallback(path, options = {}) {
-            // Ensure path starts with a slash
-            const cleanPath = path.startsWith('/') ? path : `/${path}`;
-            
-            // Remove any duplicate /api in the path
-            const normalizedPath = cleanPath.replace(/\/api\/api\//g, '/api/');
-            
-            const candidates = getCandidateBaseUrls();
-            let lastErr = null;
-            
-            console.log('Trying to fetch from path:', normalizedPath);
-            console.log('Candidate base URLs:', candidates);
-            
-            for (const base of candidates) {
-                // Ensure base URL doesn't end with a slash
-                const cleanBase = base.endsWith('/') ? base.slice(0, -1) : base;
-                // Avoid double /api when base already ends with /api and path starts with /api
-                const joinPath = (b, p) => {
-                    if (b.endsWith('/api') && p.startsWith('/api/')) {
-                        return `${b}${p.replace(/^\/api/, '')}`;
-                    }
-                    return `${b}${p}`;
-                };
-                const url = joinPath(cleanBase, normalizedPath);
-                
-                console.log('Trying URL:', url);
-                
-                try {
-                    const resp = await fetch(url, options);
-                    console.log(`Response from ${url}:`, resp.status, resp.statusText);
-                    
-                    if (resp.ok) {
-                        return resp;
-                    } else if (resp.status === 404) {
-                        console.warn(`Endpoint not found: ${url}`);
-                        lastErr = new Error(`Endpoint not found: ${url}`);
-                        continue;
-                    } else {
-                        lastErr = new Error(`HTTP error! status: ${resp.status}`);
-                        continue;
-                    }
-                } catch (err) {
-                    console.error(`Error fetching from ${url}:`, err);
-                    lastErr = err;
-                    continue;
-                }
-            }
-            
-            const errorMsg = lastErr ? lastErr.message : 'Bütün backend-lərə qoşulmaq mümkün olmadı';
-            console.error('All fetch attempts failed:', errorMsg);
-            throw new Error(errorMsg);
-        }
-
-        // Function to load content from backend
-        async function loadContent() {
-            try {
-                const cacheBuster = `?v=${Date.now()}`;
-                
-                // Load homepage data from backend
-                console.log('Loading homepage data...');
-                const homepageResponse = await fetchWithPortFallback(`/api/content/homepage${cacheBuster}`);
-                
-                if (homepageResponse && homepageResponse.ok) {
-                    const homepageData = await homepageResponse.json();
-                    console.log('Loaded homepage data:', homepageData);
-                    
-                    if (homepageData && homepageData.hero) {
-                        const heroTitle = document.getElementById('hero-title');
-                        const heroSubtitle = document.getElementById('hero-subtitle');
-                        const heroDescription = document.getElementById('hero-description');
-                        const heroButtonsCont = document.getElementById('hero-buttons');
-                        const heroSection = document.querySelector('.hero');
-                        
-                        if (heroTitle) heroTitle.textContent = homepageData.hero.title || 'Grand Telecom - Sürətli İnternet Həlləri';
-                        if (heroSubtitle) heroSubtitle.textContent = homepageData.hero.subtitle || 'Yüksək keyfiyyətli internet və rabitə xidmətləri';
-                        
-                        if (heroDescription) {
-                            if (homepageData.hero.description && homepageData.hero.description.includes('<')) {
-                                heroDescription.innerHTML = homepageData.hero.description;
-                            } else {
-                                heroDescription.textContent = homepageData.hero.description || 'Azərbaycanda ən sürətli və etibarlı internet xidməti təqdim edirik.';
-                            }
-                        }
-                        
-                        if (heroButtonsCont) {
-                            heroButtonsCont.innerHTML = `
-                                <a href="#tariffs" class="cta-button primary"><i class="fas fa-bolt"></i> Tariflər</a>
-                                <a href="#about" class="cta-button secondary">Haqqımızda</a>
-                            `;
-                        }
-                        
-                        if (homepageData.hero.background_image && heroSection) {
-                            heroSection.style.backgroundImage = `url('${homepageData.hero.background_image}')`;
-                            heroSection.style.backgroundSize = 'cover';
-                            heroSection.style.backgroundPosition = 'center';
-                        }
-                    }
-                    
-                    if (homepageData.alert && homepageData.alert.text && homepageData.alert.type) {
-                        showAlert(homepageData.alert.text, homepageData.alert.type);
-                    }
-                }
-
-                // Load About data for About section on index
-                try {
-                    const aboutRespIdx = await fetchWithPortFallback(`/api/content/about${cacheBuster}`);
-                    if (aboutRespIdx && aboutRespIdx.ok) {
-                        const aboutIdx = await aboutRespIdx.json();
-                        const aboutTitleEl = document.getElementById('about-title');
-                        const aboutDescEl = document.getElementById('about-description');
-                        const missionEl = document.getElementById('mission-text');
-                        const visionEl = document.getElementById('vision-text');
-                        const valuesEl = document.getElementById('values-text');
-                        if (aboutTitleEl) aboutTitleEl.textContent = aboutIdx.title || 'Haqqımızda';
-                        if (aboutDescEl) {
-                            const raw = aboutIdx.content || '';
-                            const plain = (typeof raw === 'string') ? raw.replace(/<[^>]*>/g, '') : '';
-                            aboutDescEl.textContent = plain || aboutDescEl.textContent;
-                        }
-                        if (missionEl && typeof aboutIdx.mission === 'string') missionEl.textContent = aboutIdx.mission;
-                        if (visionEl && typeof aboutIdx.vision === 'string') visionEl.textContent = aboutIdx.vision;
-                        if (valuesEl) {
-                            const vt = (typeof aboutIdx.values_text === 'string') ? aboutIdx.values_text.trim() : '';
-                            if (vt) {
-                                valuesEl.textContent = vt;
-                            } else if (Array.isArray(aboutIdx.values)) {
-                                const summary = aboutIdx.values
-                                    .map(v => [v.title, v.description].filter(Boolean).join(': '))
-                                    .filter(Boolean)
-                                    .join(' • ');
-                                if (summary) valuesEl.textContent = summary;
-                            }
-                        }
-                    }
-                } catch(_) {}
-
-                // Load campaigns data from backend
-                console.log('Loading campaigns data...');
-                const servicesResponse = await fetchWithPortFallback(`/api/content/campaigns${cacheBuster}`);
-                if (servicesResponse.ok) {
-                    const servicesData = await servicesResponse.json();
-                    if (servicesData) {
-                        const servicesTitle = document.getElementById('campaigns-title');
-                        const servicesSubtitle = document.getElementById('campaigns-subtitle');
-
-                        if (servicesTitle) servicesTitle.textContent = servicesData.title || 'Kampaniyalarımız';
-                        if (servicesSubtitle) servicesSubtitle.textContent = servicesData.subtitle || 'Sizə təklif etdiyimiz kampaniyalar';
-
-                        const servicesGrid = document.getElementById('campaigns-grid');
-                        if (servicesGrid) {
-                            if (servicesData.items && Array.isArray(servicesData.items) && servicesData.items.length > 0) {
-                                const validItems = servicesData.items.filter(s => {
-                                    const hasTitle = s.title && String(s.title).trim();
-                                    const hasDesc = s.description && String(s.description).trim();
-                                    const hasFeatures = Array.isArray(s.features) && s.features.some(f => String(f).trim());
-                                    // Only render if there is meaningful content (title/desc/features)
-                                    return hasTitle || hasDesc || hasFeatures;
-                                });
-                                if (validItems.length === 0) {
-                                    servicesGrid.innerHTML = '';
-                                } else {
-                                    servicesGrid.innerHTML = validItems.map(service => {
-                                        const fa = service.icon && String(service.icon).trim();
-                                        const iconHTML = fa ? `<i class="${fa}"></i>` : '';
-                                        const badgeText = service.badge && String(service.badge).trim();
-                                        const featured = badgeText ? ' featured' : '';
-                                        const featuredIcon = badgeText ? ' featured-icon' : '';
-                                        const badge = badgeText ? `<div class="popular-badge campaign-badge">${badgeText}</div>` : '';
-                                        const iconSection = iconHTML ? `<div class="tariff-icon${featuredIcon}">${iconHTML}</div>` : '';
-                                        const title = (service.title && String(service.title).trim()) ? service.title : '';
-                                        const hasDesc = service.description && String(service.description).trim();
-                                        const descSection = hasDesc ? `<div class="campaign-desc">${service.description}</div>` : '';
-                                        const featuresArr = Array.isArray(service.features) ? service.features.filter(f => String(f).trim()) : [];
-                                        const featuresSection = featuresArr.length ? `<ul class="tariff-features">${featuresArr.map(f => `<li>${f}</li>`).join('')}</ul>` : '';
-                                        return `
-                                        <div class="tariff-card campaign-card${featured}">
-                                        ${badge}
-                                        ${iconSection}
-                                        ${title ? `<h3>${title}</h3>` : ''}
-                                        ${descSection}
-                                        ${featuresSection}
-                                        </div>
-                                        `;
-                                    }).join('');
-                                }
-                            } else {
-                                // Fallback content if no campaigns data
-                                servicesGrid.innerHTML = '';
-                            }
-                        }
-                    }
-                }
-
-                // Load tariffs data from backend
-                console.log('Loading tariffs data...');
-                const tariffsResponse = await fetchWithPortFallback(`/api/content/tariffs${cacheBuster}`);
-                if (tariffsResponse.ok) {
-                    const tariffsData = await tariffsResponse.json();
-                    if (tariffsData && tariffsData.plans) {
-                        const tariffContainer = document.getElementById('tariff-cards-container');
-                        if (tariffContainer && Array.isArray(tariffsData.plans)) {
-                            tariffContainer.innerHTML = tariffsData.plans.map((tariff, index) => {
-                                const icons = ['fas fa-rocket', 'fas fa-star', 'fas fa-crown'];
-                                const icon = tariff.icon || icons[index] || 'fas fa-wifi';
-                                return `
-                                <div class="tariff-card ${tariff.popular ? 'featured' : ''}">
-                                    ${tariff.popular ? '<div class="popular-badge">Populyar</div>' : ''}
-                                    <div class="tariff-icon ${tariff.popular ? 'featured-icon' : ''}">
-                                        <i class="${icon}"></i>
-                                    </div>
-                                    <h3>${tariff.name}</h3>
-                                    <div class="tariff-price">${tariff.price}₼<span>/ay</span></div>
-                                    <div class="speed">${tariff.speed || ''}</div>
-                                    <ul class="tariff-features">
-                                        ${tariff.features ? tariff.features.map(feature => `<li>${feature}</li>`).join('') : ''}
-                                    </ul>
-                                </div>
-                            `;
-                            }).join('');
-                        }
-                    }
-                }
-
-                
-
-                // Load contact data from backend
-                console.log('Loading contact data...');
-                const contactResponse = await fetchWithPortFallback(`/api/content/contact${cacheBuster}`);
-                if (contactResponse.ok) {
-                    const contactData = await contactResponse.json();
-                    if (contactData) {
-                        const contactAddress = document.getElementById('contact-address');
-                        const contactPhonesEl = document.getElementById('contact-phones');
-                        const contactEmail = document.getElementById('contact-email');
-                        const contactHours = document.getElementById('contact-hours');
-                        
-                        if (contactAddress) contactAddress.textContent = contactData.address || 'Sumqayıt şəhəri Mərkəz Plaza 412';
-                        if (contactPhonesEl) {
-                            const phones = Array.isArray(contactData.phones) ? contactData.phones : (contactData.phone ? [contactData.phone] : []);
-                            if (phones.length) {
-                                contactPhonesEl.innerHTML = phones.map(p => `<a href="tel:${p.replace(/\s+/g,'')}">${p}</a>`).join('<br>');
-                            }
-                        }
-                        if (contactEmail) contactEmail.textContent = contactData.email || 'info@grandtelecom.az';
-                        if (contactHours) contactHours.textContent = contactData.hours || 'Hər gün';
-                    }
-                }
-
-            } catch (error) {
-                console.error('Error loading content:', error);
-                // Set fallback content if API fails
-                const heroTitle = document.getElementById('hero-title');
-                const heroSubtitle = document.getElementById('hero-subtitle');
-                const heroDescription = document.getElementById('hero-description');
-                const heroButtonsCont = document.getElementById('hero-buttons');
-                
-                if (heroTitle) heroTitle.textContent = 'Grand Telecom - Sürətli İnternet Həlləri';
-                if (heroSubtitle) heroSubtitle.textContent = 'Yüksək keyfiyyətli internet və rabitə xidmətləri';
-                if (heroDescription) heroDescription.textContent = 'Azərbaycanda ən sürətli və etibarlı internet xidməti təqdim edirik.';
-                if (heroButtonsCont) heroButtonsCont.innerHTML = `
-                    <a href="#tariffs" class="cta-button primary"><i class="fas fa-bolt"></i> Tariflər</a>
-                    <a href="#about" class="cta-button secondary">Haqqımızda</a>
-                `;
-                
-                
-            }
-        }
-
-        // Contact form handling with validation
-        function initContactForm() {
-            const contactForm = document.getElementById('contact-form');
-            const formStatus = document.getElementById('form-status');
-            
-            if (contactForm) {
-                // Form validation
-                function validateField(field) {
-                    const errorElement = document.getElementById(field.name + '-error');
-                    let isValid = true;
-                    let errorMessage = '';
-                    
-                    if (field.hasAttribute('required') && !field.value.trim()) {
-                        isValid = false;
-                        errorMessage = 'Bu sahə tələb olunur';
-                    } else if (field.type === 'email' && field.value) {
-                        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                        if (!emailRegex.test(field.value)) {
-                            isValid = false;
-                            errorMessage = 'Düzgün email ünvanı daxil edin';
-                        }
-                    }
-                    
-                    if (errorElement) {
-                        errorElement.textContent = errorMessage;
-                        errorElement.style.display = errorMessage ? 'block' : 'none';
-                    }
-                    
-                    field.style.borderColor = isValid ? '#e1e5e9' : '#dc3545';
-                    return isValid;
-                }
-                
-                // Add real-time validation
-                const formFields = contactForm.querySelectorAll('input, select, textarea');
-                formFields.forEach(field => {
-                    field.addEventListener('blur', () => validateField(field));
-                    field.addEventListener('input', () => {
-                        if (field.style.borderColor === 'rgb(220, 53, 69)') {
-                            validateField(field);
-                        }
-                    });
-                });
-                
-                // Note: Submit düyməsi silindiyi üçün burada yalnız sahə doğrulaması saxlanılıb.
-            }
-        }
-
-        // Language selector functionality
-        function initLanguageSelector() {
-            const languageBtn = document.getElementById('languageBtn');
-            const languageOptions = document.getElementById('languageOptions');
-            const languageDropdown = document.querySelector('.language-dropdown');
-            const currentLang = document.getElementById('currentLang');
-
-            if (languageBtn && languageOptions) {
-                languageBtn.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    languageDropdown.classList.toggle('active');
-                });
-
-                // Close dropdown when clicking outside
-                document.addEventListener('click', function() {
-                    languageDropdown.classList.remove('active');
-                });
-
-                // Handle language selection
-                const languageOptionElements = document.querySelectorAll('.language-option');
-                languageOptionElements.forEach(option => {
-                    option.addEventListener('click', function() {
-                        const selectedLang = this.getAttribute('data-lang');
-                        const langText = selectedLang.toUpperCase();
-                        currentLang.textContent = langText;
-                        languageDropdown.classList.remove('active');
-                        
-                        // Here you can add language switching logic
-                        console.log('Selected language:', selectedLang);
-                    });
-                });
-            }
-        }
-
-        // ── Scroll navigation + scrollspy ─────────────────────────────────
-        const SECTIONS = ['home', 'campaigns', 'tariffs', 'about', 'contact'];
-
-        function setActiveNav(id) {
-            document.querySelectorAll('.nav-link[href^="#"]').forEach(function(a) {
-                a.classList.toggle('active', a.getAttribute('href') === '#' + id);
-            });
-        }
-
-        function scrollToSection(id) {
-            const el = document.getElementById(id);
-            if (!el) return;
-            // Ensure section is visible (in case it was hidden before)
-            el.style.display = '';
-            const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 64;
-            const top  = el.getBoundingClientRect().top + window.scrollY - navH;
-            window.scrollTo({ top: top, behavior: 'smooth' });
-            history.pushState(null, '', '#' + id);
-            setActiveNav(id);
-        }
-
-        function initSectionNav() {
-            // Make all sections visible (reset any previous hide state)
-            SECTIONS.forEach(function(s) {
-                const el = document.getElementById(s);
-                if (el) el.style.display = '';
-            });
-
-            // Nav link clicks → smooth scroll
-            document.querySelectorAll('.nav-link[href^="#"]').forEach(function(a) {
-                a.addEventListener('click', function(e) {
-                    const id = a.getAttribute('href').slice(1);
-                    if (SECTIONS.includes(id)) {
-                        e.preventDefault();
-                        scrollToSection(id);
-                        // Close hamburger menu if open
-                        const menu = document.querySelector('.nav-menu');
-                        if (menu) menu.classList.remove('active');
-                    }
-                });
-            });
-
-            // Scrollspy — IntersectionObserver: active nav = most visible section
-            if ('IntersectionObserver' in window) {
-                const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 64;
-                const observer = new IntersectionObserver(function(entries) {
-                    entries.forEach(function(entry) {
-                        if (entry.isIntersecting) {
-                            setActiveNav(entry.target.id);
-                        }
-                    });
-                }, {
-                    rootMargin: '-' + navH + 'px 0px -60% 0px',
-                    threshold: 0
-                });
-                SECTIONS.forEach(function(s) {
-                    const el = document.getElementById(s);
-                    if (el) observer.observe(el);
-                });
-            }
-
-            // Browser back/forward
-            window.addEventListener('popstate', function() {
-                const id = location.hash.slice(1);
-                if (id && SECTIONS.includes(id)) scrollToSection(id);
-            });
-
-            // On load: scroll to hash if present
-            const initId = location.hash.slice(1);
-            if (initId && SECTIONS.includes(initId)) {
-                setTimeout(function() { scrollToSection(initId); }, 100);
-            } else {
-                setActiveNav('home');
-            }
-        }
-
-        // Hamburger menu toggle
-        function initHamburger() {
-            const hamburger = document.querySelector('.hamburger');
-            const navMenu   = document.querySelector('.nav-menu');
-            if (!hamburger || !navMenu) return;
-            hamburger.addEventListener('click', function() {
-                hamburger.classList.toggle('active');
-                navMenu.classList.toggle('active');
-            });
-            // Close on nav link click
-            navMenu.querySelectorAll('.nav-link').forEach(function(link) {
-                link.addEventListener('click', function() {
-                    hamburger.classList.remove('active');
-                    navMenu.classList.remove('active');
-                });
-            });
-        }
-
-        // Back-to-top button
-        function initBackToTop() {
-            const btn = document.getElementById('back-to-top');
-            if (!btn) return;
-            window.addEventListener('scroll', function() {
-                btn.classList.toggle('show', window.scrollY > 400);
-            }, { passive: true });
-            btn.addEventListener('click', function() {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-        }
-
-        // Header shadow on scroll
-        function initHeaderScroll() {
-            const header = document.querySelector('header');
-            if (!header) return;
-            window.addEventListener('scroll', function() {
-                header.classList.toggle('scrolled', window.scrollY > 10);
-            }, { passive: true });
-        }
-
-        // Load content when the page loads
-        document.addEventListener('DOMContentLoaded', function() {
-            loadContent();
-            initContactForm();
-            initLanguageSelector();
-            initSectionNav();
-            initHamburger();
-            initBackToTop();
-            initHeaderScroll();
+    /* ─── Chrome extension error suppressor ─────────────────────────────── */
+    (function(){
+        'use strict';
+        const isExt = m => !m ? false : String(m).toLowerCase().match(/runtime\.lasterror|message port|unchecked runtime|extension|chrome-extension/);
+        const Orig = window.Error;
+        window.Error = function(msg,...a){ return isExt(msg) ? {} : new Orig(msg,...a); };
+        window.Error.prototype = Orig.prototype;
+        ['error','warn','log','info','debug'].forEach(k=>{
+            const o=console[k].bind(console);
+            console[k]=function(...a){ if(!isExt(a.join(' '))) o(...a); };
         });
+        window.onerror = (m)=>!!isExt(m);
+        window.addEventListener('unhandledrejection', e=>{ if(isExt(e.reason?.message||e.reason)) e.preventDefault(); });
+    })();
+
+    /* ─── showAlert ──────────────────────────────────────────────────────── */
+    function showAlert(message, type) {
+        document.querySelectorAll('.page-alert').forEach(a => a.remove());
+        const el = document.createElement('div');
+        el.className = 'page-alert';
+        el.innerHTML = `<div class="alert-content"><span>${message}</span><button onclick="this.parentElement.parentElement.remove()">×</button></div>`;
+        const colors = {
+            success:{bg:'#d4edda',border:'#c3e6cb',text:'#155724'},
+            error:  {bg:'#f8d7da',border:'#f5c6cb',text:'#721c24'},
+            warning:{bg:'#fff3cd',border:'#ffeaa7',text:'#856404'},
+            info:   {bg:'#d1ecf1',border:'#bee5eb',text:'#0c5460'},
+        };
+        const c = colors[type] || colors.info;
+        Object.assign(el.style, {
+            position:'fixed', top:'80px', left:'50%', transform:'translateX(-50%)',
+            zIndex:'9999', padding:'14px 22px', borderRadius:'10px', fontWeight:'600',
+            boxShadow:'0 4px 20px rgba(0,0,0,.15)', maxWidth:'90%',
+            backgroundColor:c.bg, borderLeft:`4px solid ${c.border}`, color:c.text,
+            animation:'fadeInDown .3s ease'
+        });
+        document.body.appendChild(el);
+        setTimeout(()=>{ el.style.opacity='0'; setTimeout(()=>el.remove(),300); }, 5000);
+    }
+
+    /* ─── fetchWithPortFallback ──────────────────────────────────────────── */
+    function getCandidateBaseUrls() {
+        const base = CONFIG.API_BASE_URL;
+        const urls = [];
+        if (typeof base === 'string' && base) urls.push(base);
+        if (typeof base === 'string' && base.endsWith('/api')) urls.push(base.replace(/\/?api$/,''));
+        if (typeof base === 'string') {
+            if (base.includes(':3001')) urls.push(base.replace(':3001',':3002'));
+            else if (base.includes(':3002')) urls.push(base.replace(':3002',':3001'));
+            else urls.push('http://localhost:3001','http://localhost:3002');
+        } else urls.push('http://localhost:3001','http://localhost:3002');
+        if (!urls.includes('http://localhost:3000')) urls.push('http://localhost:3000');
+        return [...new Set(urls)];
+    }
+
+    async function fetchWithPortFallback(path, options={}) {
+        const cleanPath = (path.startsWith('/') ? path : '/'+path).replace(/\/api\/api\//g,'/api/');
+        const candidates = getCandidateBaseUrls();
+        let lastErr = null;
+        for (const base of candidates) {
+            const b = base.endsWith('/') ? base.slice(0,-1) : base;
+            const join = (b,p) => (b.endsWith('/api')&&p.startsWith('/api/')) ? `${b}${p.replace(/^\/api/,'')}` : `${b}${p}`;
+            const url = join(b, cleanPath);
+            try {
+                const resp = await fetch(url, options);
+                if (resp.ok) return resp;
+                if (resp.status===404) { lastErr=new Error(`404: ${url}`); continue; }
+                lastErr = new Error(`HTTP ${resp.status}`);
+            } catch(e) { lastErr=e; }
+        }
+        throw lastErr || new Error('Backend-ə qoşulmaq mümkün olmadı');
+    }
+
+    /* ─── loadContent ────────────────────────────────────────────────────── */
+    async function loadContent() {
+        try {
+            const cb = `?v=${Date.now()}`;
+
+            /* Homepage */
+            const hpResp = await fetchWithPortFallback(`/api/content/homepage${cb}`);
+            if (hpResp && hpResp.ok) {
+                const hp = await hpResp.json();
+                if (hp && hp.hero) {
+                    const t  = document.getElementById('hero-title');
+                    const st = document.getElementById('hero-subtitle');
+                    const de = document.getElementById('hero-description');
+                    const bt = document.getElementById('hero-buttons');
+                    const hs = document.querySelector('.hero');
+                    if (t)  t.textContent  = hp.hero.title       || 'Grand Telecom - Sürətli İnternet Həlləri';
+                    if (st) st.textContent = hp.hero.subtitle     || 'Yüksək keyfiyyətli internet və rabitə xidmətləri';
+                    if (de) {
+                        const raw = hp.hero.description || 'Azərbaycanda ən sürətli və etibarlı internet xidməti.';
+                        if (raw.includes('<')) de.innerHTML = raw; else de.textContent = raw;
+                    }
+                    if (bt) bt.innerHTML = `
+                        <a href="#tariffs" class="cta-button primary"><i class="fas fa-bolt"></i> Tariflər</a>
+                        <a href="#about"   class="cta-button secondary">Haqqımızda</a>`;
+                    if (hp.hero.background_image && hs) {
+                        hs.style.backgroundImage = `url('${hp.hero.background_image}')`;
+                        hs.style.backgroundSize = 'cover';
+                        hs.style.backgroundPosition = 'center';
+                    }
+                }
+                if (hp.alert && hp.alert.text && hp.alert.type) showAlert(hp.alert.text, hp.alert.type);
+            }
+
+            /* About */
+            try {
+                const ar = await fetchWithPortFallback(`/api/content/about${cb}`);
+                if (ar && ar.ok) {
+                    const ab = await ar.json();
+                    const el = (id) => document.getElementById(id);
+                    if (el('about-title')    && ab.title)       el('about-title').textContent    = ab.title;
+                    if (el('about-subtitle') && ab.subtitle)    el('about-subtitle').textContent = ab.subtitle;
+                    if (el('about-description')) {
+                        const raw = ab.content || '';
+                        const plain = raw.replace(/<[^>]*>/g,'');
+                        if (plain) el('about-description').textContent = plain;
+                    }
+                    if (el('mission-text') && typeof ab.mission === 'string') el('mission-text').textContent = ab.mission;
+                    if (el('vision-text')  && typeof ab.vision  === 'string') el('vision-text').textContent  = ab.vision;
+                    if (el('values-text')) {
+                        const vt = typeof ab.values_text === 'string' ? ab.values_text.trim() : '';
+                        if (vt) el('values-text').textContent = vt;
+                        else if (Array.isArray(ab.values)) {
+                            const s = ab.values.map(v=>[v.title,v.description].filter(Boolean).join(': ')).filter(Boolean).join(' • ');
+                            if (s) el('values-text').textContent = s;
+                        }
+                    }
+                }
+            } catch(_) {}
+
+            /* Campaigns */
+            const cr = await fetchWithPortFallback(`/api/content/campaigns${cb}`);
+            if (cr.ok) {
+                const cd = await cr.json();
+                if (cd) {
+                    const ct = document.getElementById('campaigns-title');
+                    const cs = document.getElementById('campaigns-subtitle');
+                    if (ct) ct.textContent = cd.title    || 'Kampaniyalarımız';
+                    if (cs) cs.textContent = cd.subtitle || 'Sizə təklif etdiyimiz kampaniyalar';
+                    const grid = document.getElementById('campaigns-grid');
+                    if (grid && Array.isArray(cd.items)) {
+                        const valid = cd.items.filter(s => {
+                            const ht = s.title && String(s.title).trim();
+                            const hd = s.description && String(s.description).trim();
+                            const hf = Array.isArray(s.features) && s.features.some(f=>String(f).trim());
+                            return ht || hd || hf;
+                        });
+                        if (valid.length) {
+                            grid.innerHTML = valid.map((s,i)=>{
+                                const fa      = s.icon && String(s.icon).trim();
+                                const iconHTML= fa ? `<i class="${fa}"></i>` : '';
+                                const badge   = s.badge ? `<div class="popular-badge campaign-badge">${s.badge}</div>` : '';
+                                const feat    = s.badge ? ' featured' : '';
+                                const featIco = s.badge ? ' featured-icon' : '';
+                                const iconSec = iconHTML ? `<div class="tariff-icon${featIco}">${iconHTML}</div>` : '';
+                                const desc    = (s.description && String(s.description).trim()) ? `<div class="campaign-desc">${s.description}</div>` : '';
+                                const feats   = Array.isArray(s.features) ? s.features.filter(f=>String(f).trim()) : [];
+                                const featsSec= feats.length ? `<ul class="tariff-features">${feats.map(f=>`<li>${f}</li>`).join('')}</ul>` : '';
+                                return `<div class="tariff-card campaign-card${feat} tilt-card" data-reveal data-reveal-delay="${(i%4)+1}">
+                                    <div class="tariff-card-inner">
+                                        ${badge}${iconSec}
+                                        ${s.title ? `<h3>${s.title}</h3>` : ''}
+                                        ${desc}${featsSec}
+                                    </div>
+                                </div>`;
+                            }).join('');
+                            // re-init reveals for newly added cards
+                            initScrollReveal();
+                            initCardTilt();
+                        } else { grid.innerHTML = ''; }
+                    }
+                }
+            }
+
+            /* Tariffs */
+            const tr = await fetchWithPortFallback(`/api/content/tariffs${cb}`);
+            if (tr.ok) {
+                const td = await tr.json();
+                if (td && td.plans) {
+                    const con = document.getElementById('tariff-cards-container');
+                    if (con && Array.isArray(td.plans)) {
+                        const icons = ['fas fa-rocket','fas fa-star','fas fa-crown'];
+                        con.innerHTML = td.plans.map((t,i) => {
+                            const icon = t.icon || icons[i] || 'fas fa-wifi';
+                            return `
+                            <div class="tariff-card ${t.popular?'featured':''} tilt-card" data-reveal data-reveal-delay="${i+1}">
+                                <div class="tariff-card-inner">
+                                    ${t.popular ? '<div class="popular-badge">Populyar</div>' : ''}
+                                    <div class="tariff-icon ${t.popular?'featured-icon':''}"><i class="${icon}"></i></div>
+                                    <h3>${t.name}</h3>
+                                    <div class="tariff-price">${t.price}₼<span>/ay</span></div>
+                                    <div class="speed">${t.speed||''}</div>
+                                    <ul class="tariff-features">
+                                        ${t.features ? t.features.map(f=>`<li>${f}</li>`).join('') : ''}
+                                    </ul>
+                                    <button class="tariff-button" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Seç</button>
+                                </div>
+                            </div>`;
+                        }).join('');
+                        initScrollReveal();
+                        initCardTilt();
+                    }
+                }
+            }
+
+            /* Contact info */
+            const xr = await fetchWithPortFallback(`/api/content/contact${cb}`);
+            if (xr.ok) {
+                const xd = await xr.json();
+                if (xd) {
+                    const el = id => document.getElementById(id);
+                    if (el('contact-address')) el('contact-address').textContent = xd.address || 'Bakı şəhəri';
+                    if (el('contact-phones')) {
+                        const phones = Array.isArray(xd.phones) ? xd.phones : (xd.phone ? [xd.phone] : []);
+                        if (phones.length) el('contact-phones').innerHTML = phones.map(p=>`<a href="tel:${p.replace(/\s+/g,'')}">${p}</a>`).join('<br>');
+                    }
+                    if (el('contact-email')) el('contact-email').textContent = xd.email || 'info@grandtelecom.az';
+                    if (el('contact-hours')) el('contact-hours').textContent  = xd.hours || 'Hər gün 09:00-18:00';
+                }
+            }
+
+        } catch(err) {
+            console.error('loadContent error:', err);
+            const el = id => document.getElementById(id);
+            if (el('hero-title'))       el('hero-title').textContent       = 'Grand Telecom - Sürətli İnternet Həlləri';
+            if (el('hero-subtitle'))    el('hero-subtitle').textContent    = 'Yüksək keyfiyyətli internet və rabitə xidmətləri';
+            if (el('hero-description')) el('hero-description').textContent = 'Azərbaycanda ən sürətli və etibarlı internet xidməti.';
+            if (el('hero-buttons')) el('hero-buttons').innerHTML = `
+                <a href="#tariffs" class="cta-button primary"><i class="fas fa-bolt"></i> Tariflər</a>
+                <a href="#about"   class="cta-button secondary">Haqqımızda</a>`;
+        }
+    }
+
+    /* ─── Contact form ───────────────────────────────────────────────────── */
+    function initContactForm() {
+        const form   = document.getElementById('contact-form');
+        const status = document.getElementById('form-status');
+        const btn    = document.getElementById('contact-submit');
+        if (!form) return;
+
+        function validateField(field) {
+            const errEl = document.getElementById(field.name + '-error');
+            let msg = '';
+            if (field.hasAttribute('required') && !field.value.trim()) {
+                msg = 'Bu sahə tələb olunur';
+            } else if (field.type === 'email' && field.value) {
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value)) msg = 'Düzgün email daxil edin';
+            }
+            if (errEl) { errEl.textContent = msg; errEl.style.display = msg ? 'block' : 'none'; }
+            field.style.borderColor = msg ? '#ef4444' : '';
+            return !msg;
+        }
+
+        form.querySelectorAll('input,select,textarea').forEach(f => {
+            f.addEventListener('blur',  () => validateField(f));
+            f.addEventListener('input', () => { if (f.style.borderColor==='rgb(239, 68, 68)') validateField(f); });
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fields = [...form.querySelectorAll('input[required],select[required],textarea[required]')];
+            const valid  = fields.map(f => validateField(f)).every(Boolean);
+            if (!valid) return;
+
+            const data = {
+                name:    form.querySelector('#contact-name').value.trim(),
+                email:   form.querySelector('#contact-email-input').value.trim(),
+                phone:   form.querySelector('#contact-phone-input').value.trim(),
+                subject: form.querySelector('#contact-subject').value,
+                message: form.querySelector('#contact-message').value.trim(),
+            };
+
+            if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Göndərilir...'; }
+            if (status) { status.className = 'form-status'; status.textContent = ''; }
+
+            try {
+                const resp = await fetchWithPortFallback('/api/messages', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data),
+                });
+                const result = await resp.json();
+                if (resp.ok) {
+                    if (status) { status.className = 'form-status success'; status.textContent = result.message || 'Mesajınız göndərildi!'; }
+                    form.reset();
+                } else {
+                    if (status) { status.className = 'form-status error'; status.textContent = result.error || 'Xəta baş verdi'; }
+                }
+            } catch(err) {
+                if (status) { status.className = 'form-status error'; status.textContent = 'Şəbəkə xətası. Yenidən cəhd edin.'; }
+            } finally {
+                if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Göndər'; }
+            }
+        });
+    }
+
+    /* ─── Language selector ──────────────────────────────────────────────── */
+    function initLanguageSelector() {
+        const btn  = document.getElementById('languageBtn');
+        const opts = document.getElementById('languageOptions');
+        const dd   = document.querySelector('.language-dropdown');
+        const cur  = document.getElementById('currentLang');
+        if (!btn || !opts) return;
+        btn.addEventListener('click', e => { e.stopPropagation(); dd.classList.toggle('active'); });
+        document.addEventListener('click', () => dd.classList.remove('active'));
+        document.querySelectorAll('.language-option').forEach(o => {
+            o.addEventListener('click', function() {
+                cur.textContent = this.dataset.lang.toUpperCase();
+                dd.classList.remove('active');
+            });
+        });
+    }
+
+    /* ─── Section navigation + scrollspy ────────────────────────────────── */
+    const SECTIONS = ['home','campaigns','tariffs','about','contact'];
+
+    function setActiveNav(id) {
+        document.querySelectorAll('.nav-link[href^="#"]').forEach(a =>
+            a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    }
+
+    function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.style.display = '';
+        const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 64;
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - navH, behavior: 'smooth' });
+        history.pushState(null, '', '#' + id);
+        setActiveNav(id);
+    }
+
+    function initSectionNav() {
+        SECTIONS.forEach(s => { const el = document.getElementById(s); if (el) el.style.display = ''; });
+        document.querySelectorAll('.nav-link[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                const id = a.getAttribute('href').slice(1);
+                if (SECTIONS.includes(id)) {
+                    e.preventDefault();
+                    scrollToSection(id);
+                    document.querySelector('.nav-menu')?.classList.remove('active');
+                }
+            });
+        });
+        if ('IntersectionObserver' in window) {
+            const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 64;
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) setActiveNav(e.target.id); });
+            }, { rootMargin: `-${navH}px 0px -60% 0px`, threshold: 0 });
+            SECTIONS.forEach(s => { const el=document.getElementById(s); if(el) obs.observe(el); });
+        }
+        window.addEventListener('popstate', () => {
+            const id = location.hash.slice(1);
+            if (id && SECTIONS.includes(id)) scrollToSection(id);
+        });
+        const initId = location.hash.slice(1);
+        if (initId && SECTIONS.includes(initId)) setTimeout(() => scrollToSection(initId), 100);
+        else setActiveNav('home');
+    }
+
+    /* ─── Hamburger ──────────────────────────────────────────────────────── */
+    function initHamburger() {
+        const hb  = document.querySelector('.hamburger');
+        const nav = document.querySelector('.nav-menu');
+        if (!hb || !nav) return;
+        hb.addEventListener('click', () => { hb.classList.toggle('active'); nav.classList.toggle('active'); });
+        nav.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => {
+            hb.classList.remove('active'); nav.classList.remove('active');
+        }));
+    }
+
+    /* ─── Back to top ────────────────────────────────────────────────────── */
+    function initBackToTop() {
+        const btn = document.getElementById('back-to-top');
+        if (!btn) return;
+        window.addEventListener('scroll', () => btn.classList.toggle('show', window.scrollY > 400), { passive: true });
+        btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+
+    /* ─── Floating pill navbar ───────────────────────────────────────────── */
+    function initHeaderScroll() {
+        const hdr = document.querySelector('header');
+        if (!hdr) return;
+        const update = () => {
+            hdr.classList.toggle('scrolled',  window.scrollY > 10);
+            hdr.classList.toggle('floating',  window.scrollY > 60);
+        };
+        window.addEventListener('scroll', update, { passive: true });
+        update();
+    }
+
+    /* ─── Hero → scroll to campaigns on click ────────────────────────────── */
+    function initHeroScroll() {
+        const hero = document.querySelector('.hero');
+        const camp = document.getElementById('campaigns');
+        if (!hero || !camp) return;
+        hero.addEventListener('click', e => {
+            if (e.target.closest('a,button,.cta-button,.language-dropdown,.language-selector')) return;
+            camp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    }
+
+    /* ─── Hero spotlight (mouse follow) ─────────────────────────────────── */
+    function initSpotlight() {
+        const hero = document.querySelector('.hero');
+        const spot = document.getElementById('hero-spotlight');
+        if (!hero || !spot) return;
+        hero.addEventListener('mousemove', e => {
+            const r = hero.getBoundingClientRect();
+            const x = ((e.clientX - r.left) / r.width  * 100).toFixed(1) + '%';
+            const y = ((e.clientY - r.top)  / r.height * 100).toFixed(1) + '%';
+            spot.style.setProperty('--mx', x);
+            spot.style.setProperty('--my', y);
+        });
+    }
+
+    /* ─── Scroll reveal ──────────────────────────────────────────────────── */
+    function initScrollReveal() {
+        if (!('IntersectionObserver' in window)) {
+            document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('revealed'));
+            return;
+        }
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); } });
+        }, { threshold: 0.08, rootMargin: '-40px 0px' });
+        document.querySelectorAll('[data-reveal]:not(.revealed)').forEach(el => obs.observe(el));
+    }
+
+    /* ─── Animated counters ──────────────────────────────────────────────── */
+    function animateCounter(el) {
+        const target = parseFloat(el.dataset.count);
+        const suffix = el.dataset.suffix || '';
+        if (isNaN(target)) return;
+        const isFloat  = String(target).includes('.');
+        const duration = 1800;
+        const start    = performance.now();
+        const ease     = t => t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
+
+        function step(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const v = target * ease(p);
+            if (target >= 1000) {
+                el.textContent = Math.round(v).toLocaleString() + suffix;
+            } else if (isFloat) {
+                el.textContent = v.toFixed(1) + suffix;
+            } else {
+                el.textContent = Math.round(v) + suffix;
+            }
+            if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+    }
+
+    function initCounters() {
+        if (!('IntersectionObserver' in window)) return;
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { animateCounter(e.target); obs.unobserve(e.target); }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('[data-count]').forEach(el => obs.observe(el));
+    }
+
+    /* ─── 3D card tilt ───────────────────────────────────────────────────── */
+    function initCardTilt() {
+        document.querySelectorAll('.tilt-card:not([data-tilt-init])').forEach(card => {
+            card.dataset.tiltInit = '1';
+            card.addEventListener('mousemove', e => {
+                const r  = card.getBoundingClientRect();
+                const cx = r.left + r.width  / 2;
+                const cy = r.top  + r.height / 2;
+                const rx = ((e.clientY - cy) / (r.height / 2)) * -8;
+                const ry = ((e.clientX - cx) / (r.width  / 2)) * 8;
+                card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-8px) scale(1.02)`;
+                card.style.transition = 'transform 0.1s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transition = 'transform 0.5s ease';
+                // Restore original transform (featured cards scale 1.03)
+                if (card.classList.contains('featured')) {
+                    card.style.transform = 'scale(1.03)';
+                } else {
+                    card.style.transform = '';
+                }
+            });
+        });
+    }
+
+    /* ─── DOMContentLoaded ───────────────────────────────────────────────── */
+    document.addEventListener('DOMContentLoaded', function() {
+        loadContent().then(() => {
+            initScrollReveal();
+            initCounters();
+            initCardTilt();
+        });
+        initContactForm();
+        initLanguageSelector();
+        initSectionNav();
+        initHamburger();
+        initBackToTop();
+        initHeaderScroll();
+        initHeroScroll();
+        initSpotlight();
+        initScrollReveal();
+        initCounters();
+        initCardTilt();
+    });
     </script>
-    
-    <!-- Include required JavaScript files -->
+
     <script src="js/config.js?v=4"></script>
     <script src="js/validation.js"></script>
     <script src="js/phoneValidation.js"></script>
