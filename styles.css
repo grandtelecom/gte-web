@@ -135,8 +135,8 @@ h1,h2,h3,h4,h5,h6 { line-height: 1.25; font-weight: 700; margin-bottom: .75rem; 
 
 /* Hero is full-height; content sections use natural height with padding */
 .hero {
-    min-height: calc(100vh - var(--nav-h));
-    scroll-margin-top: var(--nav-h);
+    min-height: 100vh;
+    scroll-margin-top: 0;
 }
 
 .campaigns,
@@ -497,7 +497,7 @@ main { margin-top: 0; padding: 0; }
 
 .hero {
     position: relative;
-    min-height: calc(100vh - var(--nav-h));
+    min-height: 100vh;
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -538,7 +538,7 @@ main { margin-top: 0; padding: 0; }
     z-index: 3;
     max-width: var(--max-w);
     margin: 0 auto;
-    padding: 5rem 1.5rem;
+    padding: calc(var(--nav-h) + 3rem) 1.5rem 5rem;
     width: 100%;
 }
 
